@@ -1,0 +1,93 @@
+{
+  "name": "Compact review",
+  "spans": [
+    {
+      "id": "s0",
+      "name": "Plan",
+      "kind": "agent",
+      "start": 0,
+      "duration": 1300,
+      "deps": [],
+      "input": 1280,
+      "output": 260
+    },
+    {
+      "id": "s1",
+      "name": "Search",
+      "kind": "retrieval",
+      "start": 1400,
+      "duration": 3100,
+      "deps": [
+        "s0"
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "Inspect",
+      "kind": "tool",
+      "start": 1400,
+      "duration": 1500,
+      "deps": [
+        "s0"
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "Tests",
+      "kind": "tool",
+      "start": 1400,
+      "duration": 5200,
+      "deps": [
+        "s0"
+      ]
+    },
+    {
+      "id": "s4",
+      "name": "Rank",
+      "kind": "model",
+      "start": 4600,
+      "duration": 2600,
+      "deps": [
+        "s1"
+      ],
+      "input": 4780,
+      "output": 910
+    },
+    {
+      "id": "s5",
+      "name": "Review",
+      "kind": "model",
+      "start": 3000,
+      "duration": 3150,
+      "deps": [
+        "s2"
+      ],
+      "input": 5340,
+      "output": 2210
+    },
+    {
+      "id": "s6",
+      "name": "Verify",
+      "kind": "agent",
+      "start": 7400,
+      "duration": 2250,
+      "deps": [
+        "s4",
+        "s5",
+        "s3"
+      ],
+      "input": 3010,
+      "output": 752
+    },
+    {
+      "id": "s7",
+      "name": "Publish",
+      "kind": "task",
+      "start": 9700,
+      "duration": 600,
+      "deps": [
+        "s6"
+      ]
+    }
+  ]
+}

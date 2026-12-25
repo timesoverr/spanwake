@@ -1,0 +1,89 @@
+# Spanwake
+
+**Which agent step is worth speeding up?** Replay an execution trace, shrink one call or a pair, and see when a different branch takes over.
+
+[**Open the lab**](https://timesoverr.github.io/spanwake/) · [Download one offline HTML file](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake.html) · [简体中文](README.zh-CN.md) · [Data & mathematics](docs/model.md) · [CI results](https://github.com/timesoverr/spanwake/actions)
+
+![An eight-span fork and join. Halving the Review call saves 2.5 s overall.](docs/replay.png)
+
+## Try this in a minute
+
+Open the lab with **Parallel code review** selected. This is a simulated agent trace with three concurrent branches.
+
+1. Halve **Tests**. Its 5.2 seconds of work look expensive, but shaving off 2.6 seconds saves **zero** wall time.
+2. Halve **Review**. The span shrinks by 3.35 seconds. The run only shrinks by **2.50 seconds**, from 12.80 to 10.30, because Verify must still wait for Rank.
+3. Open **Optimize**. Halving **Rank** and **Review** together saves **3.10 seconds**. That's 600 ms more than the sum of their separate gains. Halving **Review** and **Verify** wins at **3.625 seconds** saved before rounding.
+4. Open **Compare** to inspect a second simulated trace. The shorter version keeps the same tests and reduces the input to Review. This comparison reports what each file contains.
+5. Switch the run selector to **Local corpus audit** to see a measured Python OpenTelemetry capture. Its branches really scanned, compressed and hashed generated text. There is no model in that example.
+
+![Pair ranking, signed interactions and diminishing returns](docs/optimize.png)
+
+## Use your own data
+
+Drop **Spanwake JSON** or **OTLP JSON / JSONL** onto Replay. Pick one run per side in Compare. No sign-in, server, API key or network dependency. You can disconnect after loading, or open the release HTML from disk. [Mobile layout](docs/mobile.png).
+
+One trace is enough. Use elapsed milliseconds and unique, opaque IDs. A declared dependency means the predecessor must finish before the next operation can start.
+
+```json
+{
+  "name": "Document agent",
+  "spans": [
+    {"id":"a","name":"Fetch","kind":"tool","start":0,"duration":400,"deps":[]},
+    {"id":"b","name":"Draft","kind":"model","start":420,"duration":920,"deps":["a"],"input":310,"output":82}
+  ]
+}
+```
+
+**A parent span does not prove a scheduling dependency.** The OTLP adapter retains leaves, groups exports by trace ID and reads optional `spanwake.depends_on` string arrays. Unknown starts stay pinned. Make assumptions explicit with **Span details → Edit dependencies**. Each change creates a separate scenario and leaves the original available. [See scope, limits and precision](docs/model.md).
+
+## Instrument an async workflow
+
+With Node 20+ you can run these commands from a checkout without installing packages.
+
+```sh
+node examples/demo.mjs > trace.json
+node cli.mjs trace.json --json
+node cli.mjs examples/compact.json --baseline examples/review.json
+node cli.mjs examples/review.json --max-ms 13000 --max-tokens 25000 --fail-errors
+node cli.mjs trace.json --anonymous > timing.json
+```
+
+The [Node recorder](recorder.mjs) schedules asynchronous steps after their declared parents. It retains task results in memory to pass them on, and keeps only metadata in the snapshot. Use constant labels and never put customer data in step IDs.
+
+```js
+import { recorder } from './recorder.mjs'
+const { step, snapshot } = recorder('Agent')
+step('search', 'retrieval', [], () => findDocuments())
+step('tools', 'tool', [], () => getToolResult())
+await step('draft', 'model', ['search', 'tools'], async ([docs, tools], usage) => {
+  const response = await callYourModel(docs, tools)
+  usage(response.inputTokens, response.outputTokens)
+  return response.text
+})
+console.log(JSON.stringify(snapshot()))
+```
+
+Supply your own functions for this integration sketch. [The executable example](examples/demo.mjs) uses only built-in Node modules. For an existing OTLP pipeline use the [Python SDK example](examples/record.py) or point the viewer at a compatible export. The CLI returns 0 for pass, 1 for a breached budget or missing model usage under a token gate, and 2 for invalid input. Indices in CLI output are zero-based, while the UI labels rows starting at one.
+
+## Reproduce a build
+
+```sh
+npm test
+npm run build
+# Open dist/index.html. For the optional browser tests use a Python environment.
+python -m pip install playwright==1.64.1
+python -m playwright install chromium
+python test/browser.py
+# Optional OTLP capture
+python -m pip install opentelemetry-sdk==1.46.2 opentelemetry-exporter-otlp-proto-common==1.46.2
+python examples/record.py local-trace.json
+node cli.mjs local-trace.json
+```
+
+## Boundaries
+
+The timeline replays recorded metadata. It never executes recorded tools. The simulator holds declared dependencies and observed waits constant. It cannot predict changing queues, rate limits, quality, retries or provider behavior. Test the winning change on real runs before deploying it.
+
+Imports stay in browser memory. Export replaces span names and IDs, removes raw attributes and retains timing, topology, status and token counts. Those patterns can still be identifying. Review files before sharing. The hosted page itself, like any hosted page, makes an initial request.
+
+[MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [Release notes](RELEASE.md)

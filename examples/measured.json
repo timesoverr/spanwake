@@ -1,0 +1,214 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "spanwake-lab"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "demo"
+          },
+          "spans": [
+            {
+              "traceId": "b008b3b98d895154020f13f2de6ba2e1",
+              "spanId": "1c51c644aab7bf30",
+              "parentSpanId": "5a01aa470a1df84d",
+              "name": "Encode",
+              "kind": 1,
+              "startTimeUnixNano": "1798214516337766000",
+              "endTimeUnixNano": "1798214516343571900",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "Encode"
+                  }
+                },
+                {
+                  "key": "spanwake.depends_on",
+                  "value": {
+                    "arrayValue": {}
+                  }
+                }
+              ],
+              "flags": 256
+            },
+            {
+              "traceId": "b008b3b98d895154020f13f2de6ba2e1",
+              "spanId": "79334fcf274cf8f2",
+              "parentSpanId": "5a01aa470a1df84d",
+              "name": "Scan index",
+              "kind": 1,
+              "startTimeUnixNano": "1798214516343728000",
+              "endTimeUnixNano": "1798214516367182000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "Scan index"
+                  }
+                },
+                {
+                  "key": "spanwake.depends_on",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "1c51c644aab7bf30"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "flags": 256
+            },
+            {
+              "traceId": "b008b3b98d895154020f13f2de6ba2e1",
+              "spanId": "f41dc9bba881f4e2",
+              "parentSpanId": "5a01aa470a1df84d",
+              "name": "Digest",
+              "kind": 1,
+              "startTimeUnixNano": "1798214516366852400",
+              "endTimeUnixNano": "1798214516368925500",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "Digest"
+                  }
+                },
+                {
+                  "key": "spanwake.depends_on",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "1c51c644aab7bf30"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "flags": 256
+            },
+            {
+              "traceId": "b008b3b98d895154020f13f2de6ba2e1",
+              "spanId": "1c890924422c0444",
+              "parentSpanId": "5a01aa470a1df84d",
+              "name": "Compress",
+              "kind": 1,
+              "startTimeUnixNano": "1798214516343782800",
+              "endTimeUnixNano": "1798214516392618600",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "Compress"
+                  }
+                },
+                {
+                  "key": "spanwake.depends_on",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "1c51c644aab7bf30"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "flags": 256
+            },
+            {
+              "traceId": "b008b3b98d895154020f13f2de6ba2e1",
+              "spanId": "1784cfcf4ebb69d5",
+              "parentSpanId": "5a01aa470a1df84d",
+              "name": "Report",
+              "kind": 1,
+              "startTimeUnixNano": "1798214516392728800",
+              "endTimeUnixNano": "1798214516392937900",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "Report"
+                  }
+                },
+                {
+                  "key": "spanwake.depends_on",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "79334fcf274cf8f2"
+                        },
+                        {
+                          "stringValue": "1c890924422c0444"
+                        },
+                        {
+                          "stringValue": "f41dc9bba881f4e2"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "flags": 256
+            },
+            {
+              "traceId": "b008b3b98d895154020f13f2de6ba2e1",
+              "spanId": "5a01aa470a1df84d",
+              "name": "Local corpus audit",
+              "kind": 1,
+              "startTimeUnixNano": "1798214516337698200",
+              "endTimeUnixNano": "1798214516392967200",
+              "flags": 256
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

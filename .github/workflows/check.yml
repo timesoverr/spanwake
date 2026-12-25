@@ -1,0 +1,44 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  engine:
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm test
+      - run: npm run build
+      - run: node cli.mjs examples/review.json --max-ms 12800 --max-tokens 24122 --fail-errors
+      - run: node examples/demo.mjs > measured-node.json
+      - run: node cli.mjs measured-node.json --json
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node build.mjs
+      - run: python3 -m venv .venv
+      - run: .venv/bin/pip install playwright==1.64.1 opentelemetry-sdk==1.46.2 opentelemetry-exporter-otlp-proto-common==1.46.2
+      - run: .venv/bin/python examples/record.py capture.json
+      - run: node cli.mjs capture.json
+      - run: .venv/bin/python -m playwright install --with-deps chromium
+      - run: .venv/bin/python test/browser.py
