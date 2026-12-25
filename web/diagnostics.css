@@ -1,0 +1,313 @@
+.dxBar,
+.dxBar label,
+.dxTabs,
+.dxRail,
+.dxRail div,
+.dxRail span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dxBar {
+  gap: 12px 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.dxBar .row {
+  margin-left: auto;
+}
+.dxBar select {
+  background: #141a25;
+  border: 1px solid #303947;
+  color: var(--ink);
+  max-width: 100%;
+}
+.dxTabs {
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0 16px;
+  gap: 20px;
+}
+.dxTabs button {
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 10px 3px;
+  color: var(--muted);
+}
+.dxTabs .selected {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.dxGrid,
+.dxStack,
+.dxPair {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+.dxGrid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
+}
+.dxPair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.dxBar + .dxPair {
+  margin-top: 16px;
+  align-items: start;
+}
+.dx {
+  padding: 19px 22px;
+}
+.dx > .split:first-child {
+  margin-bottom: 14px;
+}
+.dx p {
+  color: #a5b2c7;
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin-top: 9px;
+}
+.dx strong {
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dxCycle strong {
+  font-size: 14px;
+}
+.dxCycle + .dxCycle {
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 15px;
+}
+.dxMint,
+.dxLink {
+  color: var(--cyan);
+}
+.dxAmber {
+  color: #ffc08a;
+}
+.dxLink {
+  font: 12px var(--mono);
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #62ecda0d;
+}
+.dxGrid .dxStack > .dx:first-child {
+  background: linear-gradient(120deg, #101924, #10131d);
+}
+.dxRail {
+  margin: 14px 0;
+  color: var(--muted);
+  gap: 8px;
+}
+.dxRail div {
+  padding: 9px;
+  gap: 7px;
+  background: #0c121b;
+  border-radius: 9px;
+  border: 1px dashed #49556b;
+  flex: 1;
+  justify-content: center;
+}
+.dxRail div + div {
+  border-color: #82644f;
+  background: #ffb67208;
+}
+.dxRail span {
+  background: #1a314d;
+  color: #a8cfff;
+  padding: 6px 9px;
+  gap: 5px;
+  border-radius: 5px;
+  font: 13px var(--mono);
+}
+.dxRail span + span {
+  background: #2c2546;
+  color: #c9b5ff;
+}
+.dxRail small {
+  font: 11px var(--mono);
+}
+.dxRail svg {
+  width: 14px;
+}
+.dxTrack {
+  height: 9px;
+  border-radius: 6px;
+  background: #293345;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.dxTrack i {
+  height: 100%;
+  display: block;
+  background: var(--cyan);
+}
+.dxTrack .dxDup {
+  background: repeating-linear-gradient(115deg, #ffb779, #ffb779 6px, #e7975c 6px, #e7975c 9px);
+}
+.dxItem {
+  margin-top: 10px;
+  color: #c9d2e4;
+  font-size: 13px;
+}
+.dxAdvice {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 15px;
+  position: relative;
+  padding-left: 19px;
+}
+.dxAdvice:last-child {
+  padding-bottom: 1px;
+}
+.dxAdvice b {
+  font-weight: 600;
+}
+.dxAdvice:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8ca8ff;
+  box-shadow: 0 0 0 4px #a0b7ea0d;
+}
+.dxAdvice.high:before {
+  background: #ff907e;
+}
+.dxAdvice.medium:before {
+  background: #ffbe77;
+}
+.dxAdvice p {
+  font-size: 13.5px;
+  margin-top: 5px;
+}
+.dxTable {
+  overflow: auto;
+}
+.dxTable table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.dxTable td,
+.dxTable th {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.dxTable th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+.dxTable td:first-child,
+.dxTable th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.dxTable tr:hover {
+  background: #ffffff04;
+}
+@media (max-width: 1220px) {
+  header > div {
+    gap: 18px;
+  }
+  nav {
+    gap: 9px;
+  }
+}
+@media (max-width: 1090px) {
+  .tools .local {
+    display: none;
+  }
+  nav {
+    gap: 3px;
+  }
+  .dx {
+    padding: 16px;
+  }
+}
+@media (max-width: 960px) {
+  nav button svg {
+    display: none;
+  }
+  nav button {
+    padding: 0 4px;
+  }
+  .dxGrid,
+  .dxBar + .dxPair {
+    grid-template-columns: 100%;
+  }
+  .dxBar .row {
+    margin-left: 0;
+  }
+  .diagnosis .heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 810px) {
+  nav button {
+    font-size: 12px;
+    padding: 0 2px;
+  }
+  header > div {
+    gap: 10px;
+  }
+}
+@media (max-width: 720px) {
+  .dxBar {
+    gap: 10px;
+  }
+  .dxBar label {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .dxBar select {
+    flex: 1;
+    max-width: 76%;
+  }
+  .dxTabs {
+    gap: 12px;
+  }
+  .dxTabs button {
+    font-size: 12px;
+  }
+  .dxPair {
+    grid-template-columns: 100%;
+  }
+  .dxRail div {
+    flex: 1 0 100%;
+  }
+  .dx .split {
+    flex-wrap: wrap;
+  }
+  .diagnosis .stats {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .dx {
+    padding: 14px;
+  }
+  .dxGrid,
+  .dxStack,
+  .dxPair {
+    gap: 12px;
+  }
+}
+@media (max-width: 380px) {
+  nav button {
+    padding: 0 1px;
+    font-size: 11px;
+  }
+  .dxTabs {
+    gap: 6px;
+  }
+}

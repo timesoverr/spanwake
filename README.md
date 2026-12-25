@@ -4,7 +4,24 @@
 
 [**Open the lab**](https://timesoverr.github.io/spanwake/) · [Download one offline HTML file](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake.html) · [简体中文](README.zh-CN.md) · [Data & mathematics](docs/model.md) · [CI results](https://github.com/timesoverr/spanwake/actions)
 
-## New in 0.2 · Agent sessions
+## New in 0.3 · Find repeated work
+
+[**Open agent diagnostics**](https://timesoverr.github.io/spanwake/#diagnose) · [Rules and limits](docs/diagnostics.md) · [Recorder kit](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip)
+
+Why did the agent ask the same tool three times? Open the simulation and follow **#7**. An MCP call and a shell command repeat for three cycles with identical output. The calls after the first cycle take **4.26 s**. Across the session **28 KiB** of tool output repeats. Both are clues to investigate. Neither proves how much time or money a change would save.
+
+![Diagnostic view with three repeated cycles, duplicate text and evidence links](docs/diagnostics.png)
+
+- Inspect loop candidates, overlapping output, cache reads and MCP latency. Jump from a suggestion to the event that triggered it.
+- Import two runs to compare their tool sequences and check regressions. Group repeated trials by model family and see medians with sample counts.
+- Export Markdown or JSON locally. Use the same checks in CI with Node 20+. Both examples are synthetic.
+
+```sh
+node cli.mjs examples/loop.json --baseline examples/compact-agent.json --markdown
+node cli.mjs examples/compact-agent.json --baseline examples/loop.json --fail-loops --max-repeat-bytes 1024 --fail-regression
+```
+
+## Codex and Claude Code sessions
 
 [Inspect Codex and Claude Code](https://timesoverr.github.io/spanwake/#agents) · [Download the recorder kit](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip) · [Integration guide](docs/agents.md)
 
@@ -80,7 +97,7 @@ await step('draft', 'model', ['search', 'tools'], async ([docs, tools], usage) =
 console.log(JSON.stringify(snapshot()))
 ```
 
-Supply your own functions for this integration sketch. [The executable example](examples/demo.mjs) uses only built-in Node modules. For an existing OTLP pipeline use the [Python SDK example](examples/record.py) or point the viewer at a compatible export. The CLI returns 0 for pass, 1 for a breached budget or missing model usage under a token gate, and 2 for invalid input. Indices in CLI output are zero-based, while the UI labels rows starting at one.
+Supply your own functions for this integration sketch. [The executable example](examples/demo.mjs) uses only built-in Node modules. For an existing OTLP pipeline use the [Python SDK example](examples/record.py) or point the viewer at a compatible export. The CLI returns 0 for pass, 1 for a breached budget or missing model usage under a token gate, and 2 for invalid input. DAG span indices in CLI output are zero-based. Agent diagnostic event numbers start at one and match the UI.
 
 ## Reproduce a build
 
@@ -91,6 +108,8 @@ npm run build
 python -m pip install playwright==1.64.1
 python -m playwright install chromium
 python test/browser.py
+python test/agents-browser.py
+python test/diagnostics-browser.py
 # Optional OTLP capture
 python -m pip install opentelemetry-sdk==1.46.2 opentelemetry-exporter-otlp-proto-common==1.46.2
 python examples/record.py local-trace.json

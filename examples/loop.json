@@ -1,0 +1,194 @@
+{
+  "format": "spanwake.agent/1",
+  "provider": "codex",
+  "clock": "receipt",
+  "model": "Model A",
+  "events": [
+    {
+      "type": "session",
+      "ms": 0
+    },
+    {
+      "type": "turn",
+      "ms": 140
+    },
+    {
+      "type": "tool.start",
+      "ms": 300,
+      "tool": "Search",
+      "ref": 1,
+      "callGroup": 1
+    },
+    {
+      "type": "tool.end",
+      "ms": 760,
+      "tool": "Search",
+      "ref": 1,
+      "callGroup": 1,
+      "textGroup": 1,
+      "bytes": 2048
+    },
+    {
+      "type": "tool.start",
+      "ms": 880,
+      "tool": "Read",
+      "ref": 2,
+      "callGroup": 2
+    },
+    {
+      "type": "tool.end",
+      "ms": 1450,
+      "tool": "Read",
+      "ref": 2,
+      "callGroup": 2,
+      "textGroup": 2,
+      "bytes": 12288
+    },
+    {
+      "type": "tool.start",
+      "ms": 1800,
+      "tool": "MCP",
+      "ref": 3,
+      "callGroup": 3,
+      "endpoint": 1
+    },
+    {
+      "type": "tool.end",
+      "ms": 3240,
+      "tool": "MCP",
+      "ref": 3,
+      "callGroup": 3,
+      "endpoint": 1,
+      "textGroup": 3,
+      "bytes": 6144
+    },
+    {
+      "type": "tool.start",
+      "ms": 3340,
+      "tool": "Shell",
+      "ref": 4,
+      "callGroup": 4
+    },
+    {
+      "type": "tool.end",
+      "ms": 3780,
+      "tool": "Shell",
+      "ref": 4,
+      "callGroup": 4,
+      "textGroup": 4,
+      "bytes": 2048
+    },
+    {
+      "type": "tool.start",
+      "ms": 4150,
+      "tool": "MCP",
+      "ref": 5,
+      "callGroup": 3,
+      "endpoint": 1
+    },
+    {
+      "type": "tool.end",
+      "ms": 5750,
+      "tool": "MCP",
+      "ref": 5,
+      "callGroup": 3,
+      "endpoint": 1,
+      "textGroup": 3,
+      "bytes": 6144
+    },
+    {
+      "type": "tool.start",
+      "ms": 5880,
+      "tool": "Shell",
+      "ref": 6,
+      "callGroup": 4
+    },
+    {
+      "type": "tool.end",
+      "ms": 6320,
+      "tool": "Shell",
+      "ref": 6,
+      "callGroup": 4,
+      "textGroup": 4,
+      "bytes": 2048
+    },
+    {
+      "type": "tool.start",
+      "ms": 6700,
+      "tool": "MCP",
+      "ref": 7,
+      "callGroup": 3,
+      "endpoint": 1
+    },
+    {
+      "type": "tool.end",
+      "ms": 8480,
+      "tool": "MCP",
+      "ref": 7,
+      "callGroup": 3,
+      "endpoint": 1,
+      "textGroup": 3,
+      "bytes": 6144
+    },
+    {
+      "type": "tool.start",
+      "ms": 8700,
+      "tool": "Shell",
+      "ref": 8,
+      "callGroup": 4
+    },
+    {
+      "type": "tool.end",
+      "ms": 9140,
+      "tool": "Shell",
+      "ref": 8,
+      "callGroup": 4,
+      "textGroup": 4,
+      "bytes": 2048
+    },
+    {
+      "type": "tool.start",
+      "ms": 9460,
+      "tool": "Read",
+      "ref": 9,
+      "callGroup": 5
+    },
+    {
+      "type": "tool.end",
+      "ms": 10180,
+      "tool": "Read",
+      "ref": 9,
+      "callGroup": 5,
+      "textGroup": 2,
+      "bytes": 12288
+    },
+    {
+      "type": "tool.start",
+      "ms": 10800,
+      "tool": "Write",
+      "ref": 10,
+      "callGroup": 6
+    },
+    {
+      "type": "tool.end",
+      "ms": 11730,
+      "tool": "Write",
+      "ref": 10,
+      "callGroup": 6,
+      "textGroup": 5,
+      "bytes": 256
+    },
+    {
+      "type": "reply",
+      "ms": 12400
+    },
+    {
+      "type": "finish",
+      "ms": 12800,
+      "input": 14400,
+      "output": 1710,
+      "cached": 2160,
+      "reasoning": 312
+    }
+  ]
+}

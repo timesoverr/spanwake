@@ -130,14 +130,15 @@ function render() {
     '<div>' +
     brand +
     '<nav>' +
-    ['replay', 'agents', 'impact', 'compare', 'guide']
+    ['replay', 'agents', 'diagnose', 'impact', 'compare', 'guide']
       .map((k, i) =>
         button(
           k,
-          icon(k === 'agents' ? 'agent' : k) +
+          icon(k === 'diagnose' ? 'inspect' : k === 'agents' ? 'agent' : k) +
             [
               t('Replay', '回放'),
               t('Agents', '智能体'),
+              t('Diagnose', '诊断'),
               t('Optimize', '优化'),
               t('Compare', '对比'),
               t('Guide', '指南'),
@@ -151,10 +152,21 @@ function render() {
     t('Local only', '仅在本地') +
     '</span>' +
     button('lang', zh ? 'EN' : '中', 'sq', '中 / EN') +
-    button('export', icon('download'), 'sq', t('Export anonymized timing', '导出匿名时序')) +
+    button(
+      'export',
+      icon('download'),
+      'sq',
+      view === 'diagnose'
+        ? t('Export report', '导出报告')
+        : t('Export anonymized timing', '导出匿名时序'),
+    ) +
     button('import', icon('upload') + t('Import trace', '导入轨迹'), 'primary') +
     '</div></div>'
   document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  if (view === 'diagnose') {
+    diagnosticView()
+    return
+  }
   if (view === 'agents') {
     if (boot?.live && liveSlot < 0) {
       app.innerHTML =
@@ -1047,11 +1059,20 @@ function guide() {
     '</p><p>' +
     button('agents', icon('agent') + t('Open Agents', '打开智能体'), 'primary') +
     '</p><h2>' +
-    t('05  ·  Limits & privacy', '05  ·  限制与隐私') +
+    t('05  ·  Diagnostics', '05  ·  会话诊断') +
     '</h2><p>' +
     t(
-      'No trace upload. Reload to clear imported runs. Export replaces names and IDs, keeping timing, shape, type, counts and error flags. Inspect before sharing. Predictions assume fixed waits, no resource contention changes and no retries added or removed. A zero-slack span is critical but may tie with another branch.',
-      '轨迹在本机处理，刷新即可清空。导出替换名称和标识，保留时序、结构、类型、词元数和错误标记，分享前请审阅。预测假设等待和资源竞争不变，重试次数固定。余量为零的关键片段也可能与其他分支并列。',
+      'Use Diagnose to inspect repeated calls, text overlap and cache reads. Follow an event number to inspect it. Import two matched runs for a comparison. Suggestions are local rules. They never change your agent.',
+      '进入诊断查看重复调用、文本重合和缓存读取，点击事件编号查看证据。导入两份同任务记录即可比较。建议由本地规则生成，不会修改智能体。',
+    ) +
+    '</p><p>' +
+    button('diagnose', icon('inspect') + t('Open diagnostics', '打开诊断'), 'primary') +
+    '</p><h2>' +
+    t('06  ·  Limits & privacy', '06  ·  限制与隐私') +
+    '</h2><p>' +
+    t(
+      'No trace upload. Reload to clear imported runs. Export replaces names and IDs, keeping timing, shape, model family, counts, equality groups and error flags. Inspect before sharing. Predictions assume fixed waits, no resource contention changes and no retries added or removed. A zero-slack span is critical but may tie with another branch.',
+      '轨迹在本机处理，刷新即可清空。导出替换名称和标识，保留时序、结构、模型家族、重复分组、词元数和错误标记，分享前请审阅。预测假设等待和资源竞争不变，重试次数固定。余量为零的关键片段也可能与其他分支并列。',
     ) +
     '</p><br><a href="https://github.com/timesoverr/spanwake" target="_blank" rel="noopener noreferrer">GitHub · timesoverr/spanwake ↗</a></article>'
 }
@@ -1123,6 +1144,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]')
   if (!b) return
   const a = b.dataset.a
+  if (view === 'diagnose' && diagnosticClick(a)) return
   if (view === 'agents') agentClick(a)
   if (/^inspect\d+$/.test(a)) {
     sel = +a.slice(7)
@@ -1141,7 +1163,7 @@ document.addEventListener('click', (e) => {
     activate(+a.slice(1), mode)
     return
   }
-  if (['guide', 'agents', 'impact', 'compare', 'replay'].includes(a)) {
+  if (['guide', 'agents', 'diagnose', 'impact', 'compare', 'replay'].includes(a)) {
     view = a
     render()
     return
@@ -1194,6 +1216,10 @@ document.addEventListener('click', (e) => {
 })
 document.addEventListener('input', (e) => {
   const el = e.target
+  if (view === 'diagnose' && el.matches('select')) {
+    diagnosticInput(el)
+    return
+  }
   if (el.id === 'eventSeek') {
     stopAgent()
     jumpAgent(+el.value)

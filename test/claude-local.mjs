@@ -9,6 +9,7 @@ import { mkdtemp, writeFile } from 'node:fs/promises'
 import { createInterface } from 'node:readline'
 import { agentReader, agentSummary } from '../agents.mjs'
 import { command } from '../launch.mjs'
+import { diagnose } from '../diagnostics.mjs'
 import assert from 'node:assert/strict'
 
 const root = await mkdtemp(join(tmpdir(), 'sw-claude-'))
@@ -142,6 +143,10 @@ try {
   assert.ok(report.tools[0].duration >= 0)
   assert.equal(report.unpaired, 0)
   assert.ok(report.complete && !report.failures.length)
+  const diagnosis = diagnose(report)
+  assert.equal(diagnosis.identified, 1)
+  assert.equal(diagnosis.context.observed, 1)
+  assert.equal(diagnosis.flagged, 0)
   assert.ok(!JSON.stringify(report).includes('probe'))
 } finally {
   server.close()

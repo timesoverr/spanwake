@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { diagnose, markdown } from './diagnostics.mjs'
 import { parseAgent } from './agents.mjs'
 import { open } from 'node:fs/promises'
 import { parse, rank, LIMIT, safeExport, compare } from './engine.mjs'
@@ -19,10 +20,16 @@ try {
   const file = args.shift()
   if (!file || file === '--help') {
     console.log(
-      'node cli.mjs <trace.json> [--json] [--max-ms N] [--max-tokens N] [--fail-errors] [--baseline file] [--anonymous]',
+      'node cli.mjs <trace.json> [--json] [--max-ms N] [--max-tokens N] [--fail-errors] [--baseline file] [--anonymous] [--diagnose | --markdown] [--fail-loops] [--fail-regression] [--threshold N] [--max-repeat-bytes N]',
     )
     process.exit(file ? 0 : 2)
   }
+  let diagnostics = false,
+    md = false,
+    loops = false,
+    regress = false,
+    threshold = 20,
+    dup = null
   let ms = Infinity,
     tokens = Infinity,
     json = false,
@@ -31,7 +38,13 @@ try {
     base
   while (args.length) {
     const flag = args.shift()
-    if (flag === '--max-ms') ms = Number(args.shift())
+    if (flag === '--diagnose') diagnostics = true
+    else if (flag === '--markdown') md = true
+    else if (flag === '--fail-loops') loops = true
+    else if (flag === '--fail-regression') regress = true
+    else if (flag === '--threshold') threshold = Number(args.shift())
+    else if (flag === '--max-repeat-bytes') dup = Number(args.shift())
+    else if (flag === '--max-ms') ms = Number(args.shift())
     else if (flag === '--max-tokens') tokens = Number(args.shift())
     else if (flag === '--json') json = true
     else if (flag === '--fail-errors') errors = true
@@ -40,14 +53,38 @@ try {
     else throw Error('Invalid argument')
   }
   if (!(ms >= 0 && tokens >= 0)) throw Error('Invalid budget')
+  if (
+    !Number.isFinite(threshold) ||
+    threshold < 0 ||
+    threshold > 1000 ||
+    (dup != null && (!Number.isSafeInteger(dup) || dup < 0)) ||
+    (regress && !base) ||
+    (md && anonymous)
+  )
+    throw Error('Invalid diagnostic options')
   const runs = await load(file)
+  if (!runs[0].data && (loops || regress || diagnostics || md || dup != null))
+    throw Error('Agent stream required')
+  let report
   if ((base && (base.length !== 1 || runs.length !== 1)) || (anonymous && runs.length !== 1))
     throw Error('This option requires one trace per file')
   const out = runs.map((run, i) => {
     if (run.data) {
-      if (base) throw Error('Use --baseline only with dependency traces')
+      if (base && !base[0].data) throw Error('Mixed formats are not comparable')
+      report = diagnose(run, base?.[0], threshold)
       const time = run.reportedMs ?? run.elapsed
       const breach = []
+      if (loops && report.flagged) breach.push('loops')
+      if (loops && report.identified < report.tools) breach.push('missing-tool-identity')
+      if (dup != null && (report.context.repeated > dup || (!report.context.observed && report.tools)))
+        breach.push(!report.context.observed ? 'missing-tool-text' : 'repeat-bytes')
+      if (regress && (!report.comparison.valid || report.comparison.regressions.length))
+        breach.push(report.comparison.valid ? 'regression' : 'incomplete-baseline')
+      if (
+        regress &&
+        (!report.comparison.clock || report.tokens == null || report.comparison.baseline.tokens == null)
+      )
+        breach.push('incomparable')
       if (!run.complete) breach.push('incomplete')
       if (run.unpaired) breach.push('unpaired')
       if (ms !== Infinity && (time === null || time > ms))
@@ -57,6 +94,7 @@ try {
       if (errors && run.failures.length) breach.push('errors')
       if (breach.length) process.exitCode = 1
       return {
+        ...(diagnostics || base || loops || dup != null ? { diagnostics: report } : {}),
         provider: run.data.provider,
         ms: time,
         clock: run.reportedMs != null ? 'reported' : run.data.clock,
@@ -96,7 +134,8 @@ try {
     }
     return item
   })
-  if (anonymous) console.log(JSON.stringify(runs[0].data ?? safeExport(runs[0]), null, 2))
+  if (md) console.log(markdown(report))
+  else if (anonymous) console.log(JSON.stringify(runs[0].data ?? safeExport(runs[0]), null, 2))
   else if (json || runs[0].data) console.log(JSON.stringify(out, null, 2))
   else
     for (const o of out)

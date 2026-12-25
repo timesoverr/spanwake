@@ -1,41 +1,5 @@
 // Metadata-only session viewer. No scheduling edges inferred from CLI order.
-const demoAgent = (provider) => {
-  const codex = provider === 'codex'
-  const pairs = codex
-    ? ['Shell', 'MCP', 'Shell', 'Write', 'Shell']
-    : ['Read', 'Search', 'Read', 'Write', 'Shell']
-  const events = [{ type: 'session', ms: 0 }]
-  if (codex) events.push({ type: 'turn', ms: 120 })
-  const tool = (i, a, b) => {
-    events.push(
-      { type: 'tool.start', tool: pairs[i], ref: i + 1, ms: a },
-      { type: 'tool.end', tool: pairs[i], ref: i + 1, ms: b },
-    )
-  }
-  tool(0, 810, 1390)
-  tool(1, 910, 3270)
-  tool(2, 3610, 4200)
-  events.push({ type: 'reply', ms: 5060 })
-  tool(3, 5590, 6200)
-  tool(4, 6880, 9490)
-  events.push(
-    { type: 'reply', ms: 11020 },
-    {
-      type: 'finish',
-      ms: 11130,
-      ...(codex
-        ? { input: 14400, output: 1710, cached: 10880, reasoning: 312 }
-        : { input: 8750, output: 1380, cached: 4460, created: 1750, reportedMs: 11750 }),
-    },
-  )
-  return agentSummary({
-    format: 'spanwake.agent/1',
-    provider,
-    clock: 'receipt',
-    events: events.sort((a, b) => a.ms - b.ms),
-  })
-}
-const sessions = [demoAgent('codex'), demoAgent('claude')]
+const sessions = agentCases.map(agentSummary)
 let sessionIndex = 0,
   eventIndex = 0,
   agentTimer = null,
@@ -188,6 +152,7 @@ function agentView() {
     '</span>' +
     length +
     t(' events', ' 个事件') +
+    button('diagnose', icon('impact') + t('Diagnose', '诊断'), 'chip on') +
     ' · ' +
     (clock ? t('Receipt clock', '接收时间') : t('Order only', '只有事件顺序')) +
     '</div></div><div class="stats">' +
@@ -380,10 +345,20 @@ function addAgent(report, live = false) {
     sessions.push(report)
     if (live) liveSlot = sessions.length - 1
   }
-  if (live && view !== 'agents') return
+  if (live && view !== 'agents') {
+    if (view === 'diagnose' && sessionIndex === liveSlot) render()
+    return
+  }
+  if (!live) {
+    diffPage = 0
+    diagTab = 'findings'
+  }
+  const stay = view === 'diagnose'
+  const past = sessionIndex
   sessionIndex = live ? liveSlot : sessions.length - 1
+  if (!live && past >= 2) diagBaseline = past
   eventIndex = report.data.events.length - 1
-  view = 'agents'
+  view = stay ? 'diagnose' : 'agents'
   render()
 }
 function agentClick(key) {
@@ -410,6 +385,7 @@ function agentClick(key) {
     dlg.showModal()
   } else if (/^demo\d+$/.test(key)) {
     dlg.close()
+    diffPage = 0
     sessionIndex = +key.slice(4)
     eventIndex = currentAgent().data.events.length - 1
     render()
@@ -457,4 +433,5 @@ function bootAgent() {
     }
   } else if (boot) addAgent(agentSummary(boot))
   else if (location.hash === '#agents') view = 'agents'
+  else if (location.hash === '#diagnose') view = 'diagnose'
 }

@@ -1,0 +1,111 @@
+{
+  "format": "spanwake.agent/1",
+  "provider": "claude",
+  "clock": "receipt",
+  "model": "Model B",
+  "events": [
+    {
+      "type": "session",
+      "ms": 0
+    },
+    {
+      "type": "turn",
+      "ms": 140
+    },
+    {
+      "type": "tool.start",
+      "ms": 250,
+      "tool": "Search",
+      "ref": 1,
+      "callGroup": 1
+    },
+    {
+      "type": "tool.end",
+      "ms": 650,
+      "tool": "Search",
+      "ref": 1,
+      "callGroup": 1,
+      "textGroup": 1,
+      "bytes": 2048
+    },
+    {
+      "type": "tool.start",
+      "ms": 850,
+      "tool": "Read",
+      "ref": 2,
+      "callGroup": 2
+    },
+    {
+      "type": "tool.end",
+      "ms": 1650,
+      "tool": "Read",
+      "ref": 2,
+      "callGroup": 2,
+      "textGroup": 2,
+      "bytes": 12288
+    },
+    {
+      "type": "tool.start",
+      "ms": 2020,
+      "tool": "MCP",
+      "ref": 3,
+      "callGroup": 3,
+      "endpoint": 1
+    },
+    {
+      "type": "tool.end",
+      "ms": 2900,
+      "tool": "MCP",
+      "ref": 3,
+      "callGroup": 3,
+      "endpoint": 1,
+      "textGroup": 3,
+      "bytes": 6144
+    },
+    {
+      "type": "tool.start",
+      "ms": 3420,
+      "tool": "Shell",
+      "ref": 4,
+      "callGroup": 4
+    },
+    {
+      "type": "tool.end",
+      "ms": 3980,
+      "tool": "Shell",
+      "ref": 4,
+      "callGroup": 4,
+      "textGroup": 4,
+      "bytes": 2048
+    },
+    {
+      "type": "tool.start",
+      "ms": 5020,
+      "tool": "Write",
+      "ref": 5,
+      "callGroup": 5
+    },
+    {
+      "type": "tool.end",
+      "ms": 5620,
+      "tool": "Write",
+      "ref": 5,
+      "callGroup": 5,
+      "textGroup": 5,
+      "bytes": 256
+    },
+    {
+      "type": "reply",
+      "ms": 6180
+    },
+    {
+      "type": "finish",
+      "ms": 6400,
+      "input": 8750,
+      "output": 1380,
+      "cached": 4460,
+      "created": 1750,
+      "reportedMs": 6850
+    }
+  ]
+}

@@ -4,7 +4,27 @@
 
 [打开交互实验室](https://timesoverr.github.io/spanwake/) · [下载单文件离线版](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake.html) · [English](README.md) · [算法与格式](docs/model.md)
 
-## 0.2 新增 Codex 与 Claude Code
+## 0.3 新增智能体诊断
+
+[**打开诊断页面**](https://timesoverr.github.io/spanwake/#diagnose) · [下载采集工具包](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip) · [规则及边界](docs/diagnostics.md)
+
+先试模拟记录。点击 **#7**，查看 MCP 和 Shell 为什么连续执行了三轮。后两轮调用共耗时 **4.26 秒**，整场出现 **28 KiB 重复输出**。这些数字可以帮助你定位问题，实际节省的时间和费用需要在修改后重新测量。
+
+![诊断页展示三轮重复调用、文本重合、缓存和优化建议](docs/diagnostics-zh.png)
+
+- **循环检测**会检查单轮内连续重复至少三次、每组一至六步的串行调用。参数相同且重复失败或返回相同文本时会提醒检查。正常轮询也可能重复，可点击事件编号核对。
+- **上下文分析**会区分完整副本和跨结果重复的长行，按 UTF-8 字节数统计。配合缓存读取占比、MCP 工具的 P50、P95 和失败记录，给出缩小读取范围、限制重试、优化缓存等建议。
+- **会话对比**可导入两次同任务记录，对齐工具类型并检查性能回归。默认增幅阈值为 20%，另有最小变化量。模型对比会按客户端和模型家族展示中位数与有效样本数，也可以手动分组。内置示例与导入记录分开。
+- **本地报告**支持 Markdown 和 JSON。建议由本地规则生成，不会改动客户端或再次调用模型。旧版脱敏记录可能缺少请求和输出分组，可以在本机重新导入原始事件流。
+
+解压工具包，在目录中使用 Node.js 20+ 执行以下命令即可复现模拟对比。第二条可放入 CI，检查循环、重复字节和回归。
+
+```sh
+node cli.mjs examples/loop.json --baseline examples/compact-agent.json --markdown
+node cli.mjs examples/compact-agent.json --baseline examples/loop.json --fail-loops --max-repeat-bytes 1024 --fail-regression
+```
+
+## 接入 Codex 与 Claude Code
 
 [打开智能体面板](https://timesoverr.github.io/spanwake/#agents) · [下载采集工具包](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip) · [详细接入说明](docs/agents.md)
 
@@ -67,4 +87,4 @@ npm run build
 
 ## 保护数据
 
-网页在本机内存里处理文件，刷新清空。导出替换原名称和 ID，不保留原始属性或提示词。时序、任务类型、拓扑、词元数和错误标记仍可能暴露业务特征，分享前请再检查。处理敏感数据建议下载离线版，断网使用。
+网页在本机内存里处理文件，刷新清空。导出替换原名称和 ID，不保留原始属性或提示词。时序、任务类型、拓扑、模型家族、重复分组、文本长度、词元数和错误标记仍可能暴露业务特征，分享前请再检查。处理敏感数据建议下载离线版，断网使用。

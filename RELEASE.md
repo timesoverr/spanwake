@@ -1,3 +1,18 @@
+# Spanwake 0.3.0 · Agent diagnostics
+
+[**Open the interactive demo**](https://timesoverr.github.io/spanwake/#diagnose) · [How the checks work](https://github.com/timesoverr/spanwake/blob/v0.3.0/docs/diagnostics.md) · [简体中文](https://github.com/timesoverr/spanwake/blob/v0.3.0/README.zh-CN.md)
+
+Start at event **#7** in the simulation. Inspect a three-cycle MCP → Shell loop, 28 KiB of repeated tool text and suggestions linked to the exact events.
+
+- Detect recurring failures and unchanged results. Separate full copies from partial line overlap.
+- Profile cache reads and MCP tools. Compare sessions, review model medians and set regression thresholds.
+- Download Markdown and JSON reports. Add `--fail-loops`, `--max-repeat-bytes` and `--fail-regression` to CI.
+- Open **spanwake.html** offline, or extract **spanwake-kit.zip** for capture, CLI checks and two example recordings. Node 20+ is required for the kit. Verify downloads with **SHA256SUMS.txt**.
+
+**Validation** included installed Codex and Claude Code clients against isolated local model fixtures. Codex issued three real MCP calls and Claude Code read a generated file. No hosted model benchmark is implied. The examples are simulated.
+
+**Privacy and compatibility**. The viewer processes records locally. New metadata includes coarse model families, session-local equality groups and output sizes. Older projections may lack enough information for loop or overlap analysis. Review timing and metadata before sharing.
+
 # Spanwake 0.2.0 · Codex and Claude Code
 
 [Open Agents](https://timesoverr.github.io/spanwake/#agents) · [Setup guide](https://github.com/timesoverr/spanwake/blob/v0.2.0/docs/agents.md) · [简体中文](https://github.com/timesoverr/spanwake/blob/v0.2.0/README.zh-CN.md)
