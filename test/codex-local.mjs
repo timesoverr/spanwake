@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { mkdtemp, mkdir, writeFile } from 'node:fs/promises'
 import { command } from '../launch.mjs'
 import { agentReader, agentSummary } from '../agents.mjs'
-import { diagnose } from '../diagnostics.mjs'
+import { diagnose, loopWatcher } from '../diagnostics.mjs'
 import assert from 'node:assert/strict'
 
 const root = await mkdtemp(join(tmpdir(), 'sw-codex-'))
@@ -138,7 +138,12 @@ try {
     stdio: ['pipe', 'pipe', 'ignore'],
     timeout: 30000,
   })
-  const reader = agentReader('codex', 'receipt')
+  const warnings = []
+  const reader = agentReader(
+    'codex',
+    'receipt',
+    loopWatcher((item) => warnings.push(item)),
+  )
   const start = performance.now()
   let buffer = ''
   child.stdout.setEncoding('utf8')
@@ -178,6 +183,8 @@ try {
   assert.equal(verified, 3)
   assert.equal(r.errors, 0)
   assert.equal(r.flagged, 1)
+  assert.equal(warnings.length, 1)
+  assert.equal(warnings[0].last, r.loops[0].last)
   assert.equal(r.loops[0].outcome, 'unchanged')
   assert.equal(r.loops[0].times, 3)
   assert.equal(r.context.repeated, 18)

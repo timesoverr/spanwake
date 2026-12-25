@@ -4,7 +4,39 @@
 
 [打开交互实验室](https://timesoverr.github.io/spanwake/) · [下载单文件离线版](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake.html) · [English](README.md) · [算法与格式](docs/model.md)
 
-## 0.3 新增智能体诊断
+## 0.4 新增运行历史、实时预警和费用预测
+
+[**打开运行历史**](https://timesoverr.github.io/spanwake/#history) · [下载采集与分析工具包](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip) · [详细说明](docs/history.md)
+
+![历史页展示每日趋势、跨任务对比及可编辑的费用预测](docs/history-zh.png)
+
+1. **本地历史数据库**。演示里有 14 天、42 条模拟记录。切换到“本地历史”，导入自己的会话，选择任务类别和日期后点击“保存汇总”。刷新后仍可查看。支持单条删除、清空和备份恢复。不要把备份放进公开仓库。
+2. **跨任务趋势**。按任务、客户端、模型组和日期筛选，比较词元中位数、P95 耗时、循环比例和成本。表格中的小折线会跟随上方选中的指标。缺失值不参与统计。
+3. **实时预警**。运行采集器时，第三轮相同调用结束后，若返回内容未变或出现重复失败，终端和实时网页会发出提示。点击“查看证据”可定位事件。程序不会中断智能体。加上 `--quiet-loops` 可关闭终端预警。
+4. **费用预测**。分别填写普通输入、缓存读取、缓存写入、输出每百万词元的美元单价。至少三条有效记录后，按中位数乘以预计次数，给出 P10 和 P90 情景。请先筛选同类任务与模型。示例价格不代表官方报价，结果不含订阅、工具附加费和阶梯计价。
+5. **GitHub Actions**。在生成会话文件后，使用下方步骤自动写入工作流摘要。即使检查未通过，也能看到触发原因。公开工作流的汇总指标可被其他人看到，只传入适合公开分析的记录。
+
+```yaml
+- uses: timesoverr/spanwake@v0.4.0
+  with:
+    trace: candidate.json
+    baseline: baseline.json
+    fail-loops: 'true'
+    fail-regression: 'true'
+```
+
+解压工具包即可运行下面的模拟示例。SQLite 命令推荐用 Node.js 24。第一条命令用示例价格估算把同一次运行重复 30 次的费用，后续命令演示保存、查询和导出。导出后在网页的“本地历史 → 导入备份”中选择文件。
+
+```sh
+node cli.mjs examples/loop.json --rates 2,0.5,2.5,8 --runs 30 --markdown
+node history.mjs add examples/loop.json --task review --db demo.sqlite
+node history.mjs report --db demo.sqlite
+node history.mjs export spanwake-history.json --db demo.sqlite
+```
+
+浏览器数据库与 SQLite 独立保存，默认不会同步。临时实时地址、离线文件和网页版的浏览器存储可能不同，请在关闭临时页面前导出。省略 `--db` 时，SQLite 使用个人目录下的 `.spanwake/history.sqlite`。两种数据库都只保存汇总，最多 10,000 条。相同备份重复导入时按记录编号去重。重新采集或再次导入原始文件会被当成新的观测。
+
+## 智能体诊断
 
 [**打开诊断页面**](https://timesoverr.github.io/spanwake/#diagnose) · [下载采集工具包](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip) · [规则及边界](docs/diagnostics.md)
 
@@ -87,4 +119,4 @@ npm run build
 
 ## 保护数据
 
-网页在本机内存里处理文件，刷新清空。导出替换原名称和 ID，不保留原始属性或提示词。时序、任务类型、拓扑、模型家族、重复分组、文本长度、词元数和错误标记仍可能暴露业务特征，分享前请再检查。处理敏感数据建议下载离线版，断网使用。
+网页在本机内存里处理文件，刷新会清空临时导入。手动保存的历史汇总会留在浏览器数据库中，直到删除或清理存储。导出替换原名称和 ID，不保留原始属性或提示词。时序、任务类型、拓扑、模型家族、重复分组、文本长度、词元数和错误标记仍可能暴露业务特征，分享前请再检查。处理敏感数据建议下载离线版，断网使用。

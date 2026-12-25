@@ -1,0 +1,68 @@
+name: Spanwake agent diagnostics
+description: Analyze a local Codex or Claude Code session and append a privacy-filtered job summary
+author: timesoverr
+branding:
+  icon: activity
+  color: green
+inputs:
+  trace:
+    description: Path to one agent JSON or JSONL file
+    required: true
+  baseline:
+    description: Optional comparable agent session
+    default: ''
+  fail-loops:
+    description: Fail on loop candidates or missing tool identities
+    default: 'false'
+  fail-regression:
+    description: Require a comparable baseline and fail on regressions
+    default: 'false'
+  threshold:
+    description: Relative regression threshold in percent
+    default: '20'
+  max-repeat-bytes:
+    description: Optional maximum repeated bytes
+    default: ''
+  rates:
+    description: Optional USD per million tokens for input, read, write, output
+    default: ''
+  runs:
+    description: Identical executions in the pricing scenario
+    default: '1'
+  max-usd:
+    description: Optional ceiling for the full scenario in USD
+    default: ''
+  simulation:
+    description: Mark a synthetic example in the job summary
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Write Spanwake diagnostics
+      shell: bash
+      env:
+        SW_TRACE: ${{ inputs.trace }}
+        SW_BASE: ${{ inputs.baseline }}
+        SW_LOOPS: ${{ inputs.fail-loops }}
+        SW_REGRESS: ${{ inputs.fail-regression }}
+        SW_LIMIT: ${{ inputs.threshold }}
+        SW_BYTES: ${{ inputs.max-repeat-bytes }}
+        SW_RATES: ${{ inputs.rates }}
+        SW_RUNS: ${{ inputs.runs }}
+        SW_BUDGET: ${{ inputs.max-usd }}
+        SW_SIM: ${{ inputs.simulation }}
+      run: |
+        set -euo pipefail
+        for flag in "$SW_LOOPS" "$SW_REGRESS" "$SW_SIM"; do
+          case "$flag" in true|false) ;; *) echo 'Expected true or false' >&2; exit 2 ;; esac
+        done
+        [[ -n "$SW_TRACE" && "$SW_TRACE" != -* ]] || exit 2
+        args=("$SW_TRACE" --github-summary --threshold "$SW_LIMIT" --runs "$SW_RUNS")
+        if [[ -n "$SW_BASE" ]]; then args+=(--baseline "$SW_BASE"); fi
+        if [[ "$SW_LOOPS" == true ]]; then args+=(--fail-loops); fi
+        if [[ "$SW_REGRESS" == true ]]; then args+=(--fail-regression); fi
+        if [[ -n "$SW_BYTES" ]]; then args+=(--max-repeat-bytes "$SW_BYTES"); fi
+        if [[ -n "$SW_RATES" ]]; then args+=(--rates "$SW_RATES"); fi
+        if [[ -n "$SW_BUDGET" ]]; then args+=(--max-usd "$SW_BUDGET"); fi
+        if [[ "$SW_SIM" == true ]]; then echo '### Simulation · synthetic agent data and example rates' >> "$GITHUB_STEP_SUMMARY"; fi
+        node "$GITHUB_ACTION_PATH/cli.mjs" "${args[@]}" > /dev/null

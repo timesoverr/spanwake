@@ -4,7 +4,31 @@
 
 [**Open the lab**](https://timesoverr.github.io/spanwake/) · [Download one offline HTML file](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake.html) · [简体中文](README.zh-CN.md) · [Data & mathematics](docs/model.md) · [CI results](https://github.com/timesoverr/spanwake/actions)
 
-## New in 0.3 · Find repeated work
+## New in 0.4 · Track recurring work
+
+[**Open run history**](https://timesoverr.github.io/spanwake/#history) · [SQLite, cost forecasting and GitHub Actions](docs/history.md) · [Download the kit](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip)
+
+How much could the next 30 agent tasks cost? Which task type keeps looping? Explore **42 simulated runs** over 14 days, then switch to **Local history**. Choose a captured session and explicitly save its summary.
+
+![Run history with daily medians, task comparison and editable cost forecast](docs/history.png)
+
+- Keep summaries in browser IndexedDB or use the optional SQLite CLI. Inspect task, provider and model trends. Back up a history and restore it locally.
+- See a warning in the terminal and live viewer when the third identical cycle finishes. The agent keeps running.
+- Enter four USD rates per million tokens. See median and low/high scenarios based on observed usage. The demo rates are examples.
+- Add the action to a workflow after capturing two sessions. The job summary includes evidence even when a budget check fails.
+
+```yaml
+- uses: timesoverr/spanwake@v0.4.0
+  with:
+    trace: candidate.json
+    baseline: baseline.json
+    fail-loops: 'true'
+    fail-regression: 'true'
+```
+
+See [the runnable workflow](.github/workflows/check.yml) and [reporting guidance](docs/history.md#github-actions). Public workflow summaries expose aggregate diagnostics. Use fixtures you intend to share.
+
+## Find repeated work
 
 [**Open agent diagnostics**](https://timesoverr.github.io/spanwake/#diagnose) · [Rules and limits](docs/diagnostics.md) · [Recorder kit](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip)
 
@@ -110,6 +134,7 @@ python -m playwright install chromium
 python test/browser.py
 python test/agents-browser.py
 python test/diagnostics-browser.py
+python test/history-browser.py
 # Optional OTLP capture
 python -m pip install opentelemetry-sdk==1.46.2 opentelemetry-exporter-otlp-proto-common==1.46.2
 python examples/record.py local-trace.json
@@ -120,6 +145,6 @@ node cli.mjs local-trace.json
 
 The timeline replays recorded metadata. It never executes recorded tools. The simulator holds declared dependencies and observed waits constant. It cannot predict changing queues, rate limits, quality, retries or provider behavior. Test the winning change on real runs before deploying it.
 
-Imports stay in browser memory. Export replaces span names and IDs, removes raw attributes and retains timing, topology, status and token counts. Those patterns can still be identifying. Review files before sharing. The hosted page itself makes an initial request. Saved session reports contain the projected session even after a reload.
+Imports stay in browser memory. Explicitly saved summaries persist in local browser storage until deleted or evicted. Export replaces span names and IDs, removes raw attributes and retains timing, topology, status and token counts. Those patterns can still be identifying. Review files before sharing. The hosted page itself makes an initial request. Saved session reports contain the projected session even after a reload.
 
 [MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [Release notes](RELEASE.md)

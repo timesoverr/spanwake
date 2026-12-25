@@ -44,3 +44,35 @@ jobs:
       - run: .venv/bin/python test/browser.py
       - run: .venv/bin/python test/agents-browser.py
       - run: .venv/bin/python test/diagnostics-browser.py
+      - run: .venv/bin/python test/history-browser.py
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Diagnose a simulated loop
+        uses: ./
+        with:
+          trace: examples/loop.json
+          baseline: examples/compact-agent.json
+          rates: '2,0.5,2.5,8'
+          runs: '10'
+          simulation: 'true'
+      - name: Require the compact example to pass the gates
+        uses: ./
+        with:
+          trace: examples/compact-agent.json
+          baseline: examples/loop.json
+          fail-loops: 'true'
+          fail-regression: 'true'
+          max-repeat-bytes: '0'
+          rates: '2,0.5,2.5,8'
+          runs: '10'
+          max-usd: '1'
+          simulation: 'true'

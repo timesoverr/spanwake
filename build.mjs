@@ -19,6 +19,12 @@ const app =
   '\n' +
   text('diagnostics.mjs').replace(/^export /gm, '') +
   '\n' +
+  text('ledger.mjs')
+    .replace(/^import .*$/gm, '')
+    .replace(/^export /gm, '') +
+  '\n' +
+  text('web/history.mjs') +
+  '\n' +
   text('web/diagnostics.mjs') +
   '\n' +
   text('web/agents.mjs') +
@@ -28,7 +34,14 @@ const app =
 const page = text('web/shell.html')
   .replace(
     '/*css*/',
-    () => text('web/style.css') + '\n' + text('web/agents.css') + '\n' + text('web/diagnostics.css'),
+    () =>
+      text('web/style.css') +
+      '\n' +
+      text('web/agents.css') +
+      '\n' +
+      text('web/diagnostics.css') +
+      '\n' +
+      text('web/history.css'),
   )
   .replace('/*app*/', () => app)
 mkdirSync('dist', { recursive: true })

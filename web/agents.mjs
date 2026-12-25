@@ -1,4 +1,32 @@
 // Metadata-only session viewer. No scheduling edges inferred from CLI order.
+let liveWarning = null,
+  dismissedWarning = 0
+function showWarning() {
+  const banner = $('#liveWarning')
+  const x = liveWarning
+  banner.hidden = !x || dismissedWarning >= x.count
+  if (banner.hidden) return
+  banner.innerHTML =
+    '<div><b>' +
+    icon('impact') +
+    t('Loop warning', '循环预警') +
+    ' · ' +
+    x.times +
+    ' × ' +
+    esc(x.pattern.join(' → ')) +
+    '</b> ' +
+    t('Events', '事件') +
+    ' #' +
+    x.first +
+    '–#' +
+    x.last +
+    ' · ' +
+    (x.outcome === 'failed' ? t('Recurring failure', '持续失败') : t('Unchanged result', '结果未变化')) +
+    '</div><div>' +
+    button('goWarning', t('Inspect', '查看证据'), 'dxLink') +
+    button('dismissWarning', icon('x'), 'sq', t('Dismiss', '关闭')) +
+    '</div>'
+}
 const sessions = agentCases.map(agentSummary)
 let sessionIndex = 0,
   eventIndex = 0,
@@ -414,7 +442,11 @@ function bootAgent() {
     view = 'agents'
     const feed = new EventSource('events')
     feed.onmessage = (e) => {
-      const { data, done } = JSON.parse(e.data)
+      const { data, done, warning } = JSON.parse(e.data)
+      if (warning && warning.count !== (liveWarning?.count ?? 0)) {
+        liveWarning = warning
+        showWarning()
+      }
       if (done) {
         agentLive = false
         feed.close()
@@ -434,4 +466,5 @@ function bootAgent() {
   } else if (boot) addAgent(agentSummary(boot))
   else if (location.hash === '#agents') view = 'agents'
   else if (location.hash === '#diagnose') view = 'diagnose'
+  else if (location.hash === '#history') view = 'history'
 }

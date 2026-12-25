@@ -1,3 +1,19 @@
+# Spanwake 0.4.0 · Run history and live loop warnings
+
+[**Explore 42 simulated runs**](https://timesoverr.github.io/spanwake/#history) · [Usage guide](https://github.com/timesoverr/spanwake/blob/v0.4.0/docs/history.md) · [简体中文](https://github.com/timesoverr/spanwake/blob/v0.4.0/README.zh-CN.md)
+
+- Save aggregate session records in IndexedDB or SQLite. Restore validated backups in the browser.
+- Compare daily medians and trends by task, provider and model group.
+- Catch repeated failures and stalled tool calls while a Codex or Claude Code stream is still open. Warnings never stop the agent.
+- Estimate future token use and spending from saved observations with user-supplied prices. Prices in the demo are illustrative.
+- Run `timesoverr/spanwake@v0.4.0` in GitHub Actions for automatic job summaries, budget checks and regression evidence.
+
+**Downloads** · Open `spanwake.html` offline. Extract `spanwake-kit.zip` for the recorder, SQLite CLI and sample runs. Use `spanwake-0.4.0-source.zip` to reproduce the build. Verify each with `SHA256SUMS.txt`. Node 20+ runs ordinary checks. Use Node 24 for the optional SQLite workflow.
+
+**Privacy** · Explicitly saved summaries survive reloads. Keep backups and databases private. Job summaries expose aggregate measurements to workflow readers. The example workflow uses synthetic data.
+
+**Verification** · Local tests cover history, pricing, a pre-EOF warning and safe CI output. Installed Codex and Claude Code clients were exercised with isolated local model fixtures.
+
 # Spanwake 0.3.0 · Agent diagnostics
 
 [**Open the interactive demo**](https://timesoverr.github.io/spanwake/#diagnose) · [How the checks work](https://github.com/timesoverr/spanwake/blob/v0.3.0/docs/diagnostics.md) · [简体中文](https://github.com/timesoverr/spanwake/blob/v0.3.0/README.zh-CN.md)

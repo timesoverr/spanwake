@@ -4,6 +4,8 @@
 
 Spanwake reads the JSONL event stream of **one CLI session**. No background scanner, account connection or desktop history access. Browser import can be used offline without an installed agent. The public demo buttons use synthetic metadata.
 
+The recorder warns on repeated loops as soon as evidence arrives. Use `--quiet-loops` to suppress those stderr alerts. See [live warnings, local history, pricing and Actions](history.md) for details.
+
 ## Choose an input
 
 1. **Existing stream.** Drag a Codex `exec --json` file or a Claude Code `-p --verbose --output-format stream-json` file into the lab. Events without a receipt clock keep their order. Timing isn't reconstructed from file read speed. Do not use a vendor's internal conversation archive, a Markdown transcript or a file containing multiple sessions.

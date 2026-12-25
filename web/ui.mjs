@@ -130,15 +130,16 @@ function render() {
     '<div>' +
     brand +
     '<nav>' +
-    ['replay', 'agents', 'diagnose', 'impact', 'compare', 'guide']
+    ['replay', 'agents', 'diagnose', 'history', 'impact', 'compare', 'guide']
       .map((k, i) =>
         button(
           k,
-          icon(k === 'diagnose' ? 'inspect' : k === 'agents' ? 'agent' : k) +
+          icon(k === 'history' ? 'chart' : k === 'diagnose' ? 'inspect' : k === 'agents' ? 'agent' : k) +
             [
               t('Replay', '回放'),
               t('Agents', '智能体'),
               t('Diagnose', '诊断'),
+              t('History', '历史'),
               t('Optimize', '优化'),
               t('Compare', '对比'),
               t('Guide', '指南'),
@@ -156,13 +157,20 @@ function render() {
       'export',
       icon('download'),
       'sq',
-      view === 'diagnose'
-        ? t('Export report', '导出报告')
-        : t('Export anonymized timing', '导出匿名时序'),
+      view === 'history'
+        ? t('Export saved summaries', '导出历史汇总')
+        : view === 'diagnose'
+          ? t('Export report', '导出报告')
+          : t('Export anonymized timing', '导出匿名时序'),
     ) +
     button('import', icon('upload') + t('Import trace', '导入轨迹'), 'primary') +
     '</div></div>'
   document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  if (liveWarning) showWarning()
+  if (view === 'history') {
+    historyView()
+    return
+  }
   if (view === 'diagnose') {
     diagnosticView()
     return
@@ -1068,11 +1076,20 @@ function guide() {
     '</p><p>' +
     button('diagnose', icon('inspect') + t('Open diagnostics', '打开诊断'), 'primary') +
     '</p><h2>' +
-    t('06  ·  Limits & privacy', '06  ·  限制与隐私') +
+    t('06  ·  History and forecasting', '06  ·  历史与预测') +
     '</h2><p>' +
     t(
-      'No trace upload. Reload to clear imported runs. Export replaces names and IDs, keeping timing, shape, model family, counts, equality groups and error flags. Inspect before sharing. Predictions assume fixed waits, no resource contention changes and no retries added or removed. A zero-slack span is critical but may tie with another branch.',
-      '轨迹在本机处理，刷新即可清空。导出替换名称和标识，保留时序、结构、模型家族、重复分组、词元数和错误标记，分享前请审阅。预测假设等待和资源竞争不变，重试次数固定。余量为零的关键片段也可能与其他分支并列。',
+      'Save complete agent summaries in History. Filter by task and model. The small trend lines follow the selected chart metric. Enter your own USD rates per million tokens. Forecasts need three eligible runs. A live warning never stops the agent.',
+      '在历史页保存完整会话的汇总。可按任务和模型筛选，表内小折线跟随图表所选指标。请填写每百万词元的美元单价。预测至少需要三条有效记录。实时预警不会中断智能体。',
+    ) +
+    '</p><p>' +
+    button('history', icon('chart') + t('Open history', '打开历史'), 'primary') +
+    '</p><h2>' +
+    t('07  ·  Limits & privacy', '07  ·  限制与隐私') +
+    '</h2><p>' +
+    t(
+      'No trace upload. Reload to clear imported runs. Explicitly saved summaries persist in this browser until deleted or storage is cleared. Export replaces names and IDs, keeping timing, shape, model family, counts, equality groups and error flags. Inspect before sharing. Predictions assume fixed waits, no resource contention changes and no retries added or removed. A zero-slack span is critical but may tie with another branch.',
+      '轨迹在本机处理，刷新清空临时导入记录。手动保存的历史汇总会保留，直到删除或清理浏览器存储。导出替换名称和标识，保留时序、结构、模型家族、重复分组、词元数和错误标记，分享前请审阅。预测假设等待和资源竞争不变，重试次数固定。余量为零的关键片段也可能与其他分支并列。',
     ) +
     '</p><br><a href="https://github.com/timesoverr/spanwake" target="_blank" rel="noopener noreferrer">GitHub · timesoverr/spanwake ↗</a></article>'
 }
@@ -1103,6 +1120,14 @@ async function ingest(file, side) {
     const text = await file.text(),
       agent = parseAgent(text)
     if (agent) {
+      if (view === 'history') {
+        addAgent(agent)
+        hist.mode = 'local'
+        hist.choice = sessionIndex
+        view = 'history'
+        render()
+        return
+      }
       addAgent(agent)
       return
     }
@@ -1144,6 +1169,23 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]')
   if (!b) return
   const a = b.dataset.a
+  if (a === 'goWarning' && liveSlot >= 0) {
+    sessionIndex = liveSlot
+    eventIndex = liveWarning.first - 1
+    view = 'agents'
+    render()
+    $('#events .marked').scrollIntoView({ block: 'nearest' })
+    return
+  }
+  if (a === 'dismissWarning') {
+    dismissedWarning = liveWarning.count
+    showWarning()
+    return
+  }
+  if (view === 'history' && (a.startsWith('hist-') || a === 'export')) {
+    historyAction(a)
+    return
+  }
   if (view === 'diagnose' && diagnosticClick(a)) return
   if (view === 'agents') agentClick(a)
   if (/^inspect\d+$/.test(a)) {
@@ -1163,7 +1205,11 @@ document.addEventListener('click', (e) => {
     activate(+a.slice(1), mode)
     return
   }
-  if (['guide', 'agents', 'diagnose', 'impact', 'compare', 'replay'].includes(a)) {
+  if (['guide', 'agents', 'diagnose', 'history', 'impact', 'compare', 'replay'].includes(a)) {
+    if (a === 'history' && sessionIndex >= 2) {
+      hist.mode = 'local'
+      hist.choice = sessionIndex
+    }
     view = a
     render()
     return
@@ -1216,6 +1262,10 @@ document.addEventListener('click', (e) => {
 })
 document.addEventListener('input', (e) => {
   const el = e.target
+  if (view === 'history' && el.closest('.hist')) {
+    historyInput(el)
+    return
+  }
   if (view === 'diagnose' && el.matches('select')) {
     diagnosticInput(el)
     return

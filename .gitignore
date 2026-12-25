@@ -23,3 +23,7 @@ __pycache__/
 /capture*.html
 /session*.html
 /spanwake-agent*.html
+# Opt-in history backups and SQLite databases
+**/spanwake-history*.json
+**/*.sqlite*
+**/*.db*

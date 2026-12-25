@@ -631,3 +631,85 @@ export function markdown(r, zh = false) {
   )
   return out.join('\n') + '\n'
 }
+// Process projected events once. Inspect only the latest three repetitions
+// of each period, so a long stream does not require rescanning its history.
+export function loopWatcher(onAlert) {
+  let pending = null,
+    blocked = new Set(),
+    tail = [],
+    active = null
+  function reset() {
+    tail = []
+    active = null
+  }
+  return (e, index) => {
+    if (e.type === 'turn' || e.type === 'finish' || e.type === 'cancelled') {
+      reset()
+      pending = null
+      blocked.clear()
+      return
+    }
+    if (e.type === 'tool.start') {
+      if (pending || blocked.size) {
+        if (pending) blocked.add(pending.ref)
+        blocked.add(e.ref)
+        pending = null
+        reset()
+      } else pending = { ...e, index }
+      return
+    }
+    if (e.type !== 'tool.end') return
+    if (blocked.delete(e.ref) || !pending || pending.ref !== e.ref || pending.tool !== e.tool) {
+      reset()
+      if (pending) {
+        blocked.add(pending.ref)
+        pending = null
+      }
+      return
+    }
+    const s = pending
+    pending = null
+    const x = {
+      start: s.index,
+      end: index,
+      call: e.callGroup ?? s.callGroup,
+      endpoint: e.endpoint ?? s.endpoint,
+      tool: e.tool,
+      failed: !!(e.failed || s.failed),
+      result: e.textGroup,
+      bytes: e.bytes,
+      turn: 0,
+    }
+    tail.push(x)
+    if (tail.length > 18) tail.shift()
+    if (active) {
+      const prev = tail.at(-1 - active.period)
+      if (
+        prev &&
+        x.call === prev.call &&
+        x.endpoint === prev.endpoint &&
+        x.tool === prev.tool &&
+        x.failed === prev.failed &&
+        (x.failed || (x.result === prev.result && x.bytes === prev.bytes))
+      )
+        return
+      active = null
+    }
+    for (let p = 1; p <= 6 && p * 3 <= tail.length; p++) {
+      const xs = tail.slice(-3 * p)
+      const hit = cycles(xs)[0]
+      if (!hit?.flagged || hit.period !== p || hit.last !== index + 1 || hit.first !== xs[0].start + 1)
+        continue
+      active = { period: p }
+      onAlert({
+        first: hit.first,
+        last: hit.last,
+        period: p,
+        times: hit.times,
+        pattern: hit.pattern,
+        outcome: hit.outcome,
+      })
+      break
+    }
+  }
+}

@@ -3,10 +3,11 @@
 import { open, readFile } from 'node:fs/promises'
 import { createInterface } from 'node:readline'
 import { agentReader, agentSummary } from './agents.mjs'
+import { loopWatcher } from './diagnostics.mjs'
 import { launch } from './launch.mjs'
 import { serve } from './live.mjs'
 const help =
-  'Usage: <agent JSONL> | node capture.mjs codex|claude [--run] [--out run.json] [--html run.html] [--live] [--order-only]'
+  'Usage: <agent JSONL> | node capture.mjs codex|claude [--run] [--out run.json] [--html run.html] [--live] [--order-only] [--quiet-loops]'
 const args = process.argv.slice(2)
 const provider = args.shift()
 let live, file, page, agent
@@ -22,11 +23,13 @@ try {
   let out,
     html,
     follow = false,
+    quietLoops = false,
     order = false,
     run = false
   while (args.length) {
     const k = args.shift()
-    if (k === '--run') run = true
+    if (k === '--quiet-loops') quietLoops = true
+    else if (k === '--run') run = true
     else if (k === '--out') out = args.shift() || '-'
     else if (k === '--html') html = args.shift() || '-'
     else if (k === '--live') follow = true
@@ -39,7 +42,26 @@ try {
   if (out) file = await reserve(out, '.json')
   if (html) page = await reserve(html, '.html')
   if (follow) live = await serve(template, provider)
-  const reader = agentReader(provider, order ? 'order' : 'receipt')
+  let latestAlert = null,
+    alertCount = 0
+  const watch = loopWatcher((x) => {
+    latestAlert = { ...x, count: ++alertCount }
+    if (!quietLoops)
+      console.error(
+        '[Spanwake] loop warning · ' +
+          x.outcome +
+          ' · ' +
+          x.times +
+          ' × ' +
+          x.pattern.join(' → ') +
+          ' · #' +
+          x.first +
+          '–#' +
+          x.last +
+          ' · inspect before retrying',
+      )
+  })
+  const reader = agentReader(provider, order ? 'order' : 'receipt', watch)
   if (run) {
     if (process.stdin.isTTY) throw Error('stdin')
     agent = launch(provider)
@@ -55,9 +77,10 @@ try {
     received += Buffer.byteLength(row) + 1
     if (received > 64 * 1024 * 1024 || row.length > 8 * 1024 * 1024) throw Error('size')
     const record = JSON.parse(row.replace(/^\uFEFF/, ''))
+    const before = alertCount
     reader.add(record, Math.round((now - start) * 1000) / 1000)
-    if (live && (!prev || now - prev >= 100)) {
-      live.update(reader.snapshot())
+    if (live && (before !== alertCount || !prev || now - prev >= 100)) {
+      live.update(reader.snapshot(), false, latestAlert)
       prev = now
     }
   }
@@ -83,7 +106,7 @@ try {
       (complete ? 'terminal event' : 'incomplete'),
   )
   if (code || !complete || failures.length || unpaired) process.exitCode = 1
-  if (live) live.update(data, true)
+  if (live) live.update(data, true, latestAlert)
 } catch (e) {
   agent?.child.kill()
   console.error(

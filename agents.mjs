@@ -209,7 +209,7 @@ function cleanEvent(x, clock, last) {
   }
   return e
 }
-export function agentReader(provider, clock = 'order') {
+export function agentReader(provider, clock = 'order', observe = null) {
   agentCheck(isAgent(provider) && ['order', 'receipt'].includes(clock))
   const events = [],
     refs = new Map(),
@@ -230,6 +230,7 @@ export function agentReader(provider, clock = 'order') {
   const send = (event, ms) => {
     agentCheck(events.length < 12000, 'Too many projected events')
     events.push(cleanEvent({ ...event, ms }, clock, events.at(-1)?.ms ?? 0))
+    observe?.(events.at(-1), events.length - 1)
   }
   function tool(id, kind, open, failed, ms, args, result, endpoint) {
     agentCheck(typeof id === 'string' && id.length > 0 && id.length <= 512, 'Missing tool ID')

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 import { diagnose, markdown } from './diagnostics.mjs'
 import { parseAgent } from './agents.mjs'
-import { open } from 'node:fs/promises'
+import { historyRecord, costScenario, parseRates, jobSummary } from './ledger.mjs'
+import { randomUUID } from 'node:crypto'
+import { open, appendFile } from 'node:fs/promises'
 import { parse, rank, LIMIT, safeExport, compare } from './engine.mjs'
 async function load(file) {
   const fd = await open(file)
@@ -20,10 +22,15 @@ try {
   const file = args.shift()
   if (!file || file === '--help') {
     console.log(
-      'node cli.mjs <trace.json> [--json] [--max-ms N] [--max-tokens N] [--fail-errors] [--baseline file] [--anonymous] [--diagnose | --markdown] [--fail-loops] [--fail-regression] [--threshold N] [--max-repeat-bytes N]',
+      'node cli.mjs <trace.json> [--json] [--max-ms N] [--max-tokens N] [--fail-errors] [--baseline file] [--anonymous] [--diagnose | --markdown] [--fail-loops] [--fail-regression] [--threshold N] [--max-repeat-bytes N] [--github-summary] [--rates input,read,write,output] [--runs N] [--max-usd N]',
     )
     process.exit(file ? 0 : 2)
   }
+  let github = false,
+    rates = null,
+    count = 1,
+    budget = null,
+    scenario = null
   let diagnostics = false,
     md = false,
     loops = false,
@@ -38,7 +45,11 @@ try {
     base
   while (args.length) {
     const flag = args.shift()
-    if (flag === '--diagnose') diagnostics = true
+    if (flag === '--github-summary') github = true
+    else if (flag === '--rates') rates = parseRates(args.shift())
+    else if (flag === '--runs') count = Number(args.shift())
+    else if (flag === '--max-usd') budget = Number(args.shift())
+    else if (flag === '--diagnose') diagnostics = true
     else if (flag === '--markdown') md = true
     else if (flag === '--fail-loops') loops = true
     else if (flag === '--fail-regression') regress = true
@@ -62,8 +73,18 @@ try {
     (md && anonymous)
   )
     throw Error('Invalid diagnostic options')
+  if (
+    !Number.isSafeInteger(count) ||
+    count < 1 ||
+    count > 1e6 ||
+    (count !== 1 && !rates) ||
+    (budget !== null && (!rates || !Number.isFinite(budget) || budget < 0)) ||
+    (anonymous && (github || rates))
+  )
+    throw Error('Invalid cost or report options')
+  if (github && !process.env.GITHUB_STEP_SUMMARY) throw Error('Missing GITHUB_STEP_SUMMARY')
   const runs = await load(file)
-  if (!runs[0].data && (loops || regress || diagnostics || md || dup != null))
+  if (!runs[0].data && (github || rates || loops || regress || diagnostics || md || dup != null))
     throw Error('Agent stream required')
   let report
   if ((base && (base.length !== 1 || runs.length !== 1)) || (anonymous && runs.length !== 1))
@@ -74,6 +95,19 @@ try {
       report = diagnose(run, base?.[0], threshold)
       const time = run.reportedMs ?? run.elapsed
       const breach = []
+      if (rates && run.complete && !run.unpaired) {
+        const price = costScenario(
+          historyRecord(run, report, 'other', new Date().toISOString().slice(0, 10), randomUUID()),
+          rates,
+        )
+        if (price) scenario = { ...price, rates, runs: count, totalUsd: count * price.usd }
+      }
+      if (
+        budget !== null &&
+        (!scenario ||
+          scenario.totalUsd > budget + 8 * Number.EPSILON * Math.max(budget, scenario.totalUsd))
+      )
+        breach.push(scenario ? 'usd' : 'missing-cost-data')
       if (loops && report.flagged) breach.push('loops')
       if (loops && report.identified < report.tools) breach.push('missing-tool-identity')
       if (dup != null && (report.context.repeated > dup || (!report.context.observed && report.tools)))
@@ -94,7 +128,8 @@ try {
       if (errors && run.failures.length) breach.push('errors')
       if (breach.length) process.exitCode = 1
       return {
-        ...(diagnostics || base || loops || dup != null ? { diagnostics: report } : {}),
+        ...(rates ? { scenario } : {}),
+        ...(github || diagnostics || base || loops || dup != null ? { diagnostics: report } : {}),
         provider: run.data.provider,
         ms: time,
         clock: run.reportedMs != null ? 'reported' : run.data.clock,
@@ -134,7 +169,27 @@ try {
     }
     return item
   })
-  if (md) console.log(markdown(report))
+  if (github)
+    await appendFile(
+      process.env.GITHUB_STEP_SUMMARY,
+      jobSummary(report, out[0].breach, markdown(report), scenario),
+      'utf8',
+    )
+  if (md)
+    console.log(
+      markdown(report) +
+        (rates
+          ? scenario
+            ? '\nEstimated USD ' +
+              scenario.usd.toFixed(6) +
+              ' × ' +
+              count +
+              ' runs ≈ USD ' +
+              scenario.totalUsd.toFixed(6) +
+              '\n'
+            : '\nCost unavailable.\n'
+          : ''),
+    )
   else if (anonymous) console.log(JSON.stringify(runs[0].data ?? safeExport(runs[0]), null, 2))
   else if (json || runs[0].data) console.log(JSON.stringify(out, null, 2))
   else
@@ -159,6 +214,13 @@ try {
         o.breach.join(','),
       )
 } catch (e) {
+  if (process.argv.slice(3).includes('--github-summary') && process.env.GITHUB_STEP_SUMMARY) {
+    await appendFile(
+      process.env.GITHUB_STEP_SUMMARY,
+      '## Spanwake · Agent check\n\n**INPUT ERROR** · Check trace type, size, permissions and options. Raw input omitted.\n',
+      'utf8',
+    ).catch(() => {})
+  }
   console.error(
     e.code
       ? 'Could not read trace file'

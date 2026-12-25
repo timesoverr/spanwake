@@ -52,9 +52,9 @@ export async function serve(template, provider) {
   console.error('Spanwake live: ' + url)
   return {
     url,
-    update(data, done = false) {
+    update(data, done = false, warning = null) {
       if (ended || (!done && !data?.events?.length)) return
-      last = 'data: ' + JSON.stringify({ data, done }) + '\n\n'
+      last = 'data: ' + JSON.stringify({ data, done, warning }) + '\n\n'
       for (const res of clients) {
         if (done) res.end(last)
         else if (!res.writableNeedDrain) res.write(last)
