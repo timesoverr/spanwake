@@ -1103,6 +1103,240 @@ td:first-child {
 .subtitle button {
   max-width: 100%;
 }
+
+nav button[data-a='agents'] svg {
+  color: #65f0d6;
+}
+.agentboard .band {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  background: linear-gradient(130deg, #121b2b, #0d121c 80%);
+}
+.arows {
+  flex: 1;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.lane {
+  display: grid;
+  grid-template-columns: 100px 1fr 78px;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  width: 100%;
+  padding: 0 4px;
+  min-height: 36px;
+}
+.lane > span:last-child,
+.lane > div:last-child {
+  text-align: right;
+}
+.ruler {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.rail {
+  height: 100%;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(90deg, #94aadd1c 1px, transparent 1px) 0 0/25% 100%,
+    linear-gradient(#ffffff0b, #ffffff0b) center/100% 1px no-repeat;
+}
+.rail:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  left: var(--head);
+  background: var(--cyan);
+  box-shadow: 0 0 7px #6effecaa;
+}
+.rail i {
+  height: 12px;
+  min-width: 3px;
+  border-radius: 4px;
+  position: absolute;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 30%, transparent), var(--c));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 22%, transparent);
+  border-right: 2px solid #ffffffc7;
+}
+.signal {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--cyan);
+  padding: 15px 21px;
+}
+.tokenbox {
+  align-self: stretch;
+  background: radial-gradient(ellipse at top, #17324c73, transparent 62%), var(--pane);
+}
+.tokenbox .dot {
+  margin-right: 5px;
+}
+.ring {
+  height: 140px;
+  width: 140px;
+  margin: 12px auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 32px #63ecd716;
+}
+.ring > div {
+  background: #101928;
+  width: 83%;
+  height: 83%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  border-radius: 50%;
+  overflow-wrap: anywhere;
+}
+.ring b {
+  font-size: 22px;
+  font-weight: 590;
+  font-variant-numeric: tabular-nums;
+}
+.none {
+  padding: 26px;
+  color: var(--muted);
+  text-align: center;
+}
+#events {
+  height: 331px;
+  overflow: auto;
+  position: relative;
+}
+.evt {
+  display: grid;
+  grid-template-columns: 51px 8px 1fr 78px;
+  width: 100%;
+  height: 41px;
+  padding: 0 20px;
+  text-align: left;
+  border-radius: 0;
+  border-top: 1px solid #ffffff0a;
+  gap: 9px;
+  font-weight: 450;
+}
+.evt span:last-child {
+  text-align: right;
+}
+.marked {
+  background: #63ecd70b;
+  box-shadow: inset 2px 0 var(--cyan);
+}
+.agentboard pre {
+  font: 13px/1.65 var(--mono);
+  color: var(--cyan);
+  user-select: all;
+}
+.agentboard a {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 13px;
+}
+#eventSeek {
+  min-width: 0;
+}
+@media (max-width: 1200px) {
+  header > div {
+    gap: 18px;
+  }
+  nav {
+    gap: 6px;
+  }
+  .local {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  nav button svg {
+    display: none;
+  }
+  header > div {
+    gap: 7px;
+  }
+}
+@media (max-width: 825px) {
+  nav {
+    gap: 1px;
+  }
+  nav button {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .tools {
+    gap: 3px;
+  }
+  .tools .primary {
+    padding: 8px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+}
+@media (max-width: 720px) {
+  .lane {
+    grid-template-columns: 66px 1fr 54px;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .lane .mono {
+    font-size: 10px;
+  }
+  .ruler {
+    font-size: 9px;
+  }
+  .ruler .split span:nth-child(even) {
+    display: none;
+  }
+  .arows {
+    padding: 0 8px;
+  }
+  .evt {
+    padding: 0 9px;
+    gap: 4px;
+    font-size: 12px;
+    grid-template-columns: 40px 8px 1fr 60px;
+  }
+  .evt .mono {
+    font-size: 10px;
+  }
+  .agentboard .chip {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+  .signal {
+    font-size: 11px;
+  }
+  .agentboard .linehead .row {
+    gap: 5px;
+  }
+}
+@media (max-width: 410px) {
+  nav button {
+    padding: 0 1px;
+    font-size: 11px;
+  }
+  .agentboard .linehead h2 {
+    font-size: 13px;
+  }
+  .agentboard .linehead h2 svg {
+    display: none;
+  }
+}
 </style></head>
 <body><header id="top"></header><main id="app"></main><dialog id="dialog"></dialog>
 <div role="status" id="notice" hidden></div><input type="file" accept=".json,.jsonl,.ndjson" hidden id="file">
@@ -1424,6 +1658,801 @@ function pairs(run, cut = 0.5) {
     }
   return out.sort((a, b) => b.saved - a.saved || b.interaction - a.interaction)
 }
+
+const boot=/*session*/null;
+// Prefix-safe, allowlist-only projection of CLI events. No provider object is ever
+// spread into a public artifact. Tool IDs are local map keys, never output.
+const AGENT_FORMAT = 'spanwake.agent/1'
+const eventTypes = [
+  'session',
+  'turn',
+  'reply',
+  'tool.start',
+  'tool.end',
+  'usage',
+  'finish',
+  'error',
+  'retry',
+  'cancelled',
+]
+const toolsKnown = ['Shell', 'Read', 'Search', 'Write', 'MCP', 'Web', 'Task', 'Tool', 'Plan']
+const toolsMap = new Map(
+  Object.entries({
+    command_execution: 'Shell',
+    file_change: 'Write',
+    mcp_tool_call: 'MCP',
+    web_search: 'Web',
+    collab_tool_call: 'Task',
+    dynamic_tool_call: 'Tool',
+    todo_list: 'Plan',
+    Bash: 'Shell',
+    PowerShell: 'Shell',
+    Read: 'Read',
+    Grep: 'Search',
+    Glob: 'Search',
+    Write: 'Write',
+    Edit: 'Write',
+    MultiEdit: 'Write',
+    NotebookEdit: 'Write',
+    WebFetch: 'Web',
+    WebSearch: 'Web',
+    Task: 'Task',
+    Agent: 'Task',
+    TodoWrite: 'Plan',
+    ToolSearch: 'Search',
+  }),
+)
+const validCount = (n) => Number.isSafeInteger(n) && n >= 0 && n <= 1e12
+const agentCheck = (ok, msg = 'Invalid agent stream') => {
+  if (!ok) throw Error(msg)
+}
+const isAgent = (x) => x === 'codex' || x === 'claude'
+const tick = (n) => Number.isFinite(n) && n >= 0 && n <= 30 * 86400000
+const metricKeys = ['input', 'output', 'cached', 'created', 'reasoning']
+function projectUsage(u, provider) {
+  const data = {}
+  for (const [k, a] of [
+    ['input', 'input_tokens'],
+    ['output', 'output_tokens'],
+    ['cached', provider === 'codex' ? 'cached_input_tokens' : 'cache_read_input_tokens'],
+    ['created', 'cache_creation_input_tokens'],
+    ['reasoning', 'reasoning_output_tokens'],
+  ]) {
+    if (u?.[a] != null) {
+      agentCheck(validCount(u[a]), 'Invalid token count')
+      data[k] = u[a]
+    }
+  }
+  // Cache read and creation are separate input buckets on Claude. On Codex
+  // cached_input_tokens and reasoning_output_tokens are already included.
+  if (provider === 'claude' && data.input != null) data.input += (data.cached || 0) + (data.created || 0)
+  return data
+}
+function cleanEvent(x, clock, last) {
+  agentCheck(eventTypes.includes(x?.type))
+  const e = { type: x.type }
+  if (clock === 'receipt') {
+    agentCheck(tick(x.ms) && x.ms >= last, 'Nonmonotonic capture clock')
+    e.ms = x.ms
+  }
+  if (e.type.startsWith('tool.')) {
+    agentCheck(toolsKnown.includes(x.tool) && Number.isInteger(x.ref) && x.ref > 0 && x.ref <= 12000)
+    e.tool = x.tool
+    e.ref = x.ref
+  }
+  if (x.failed === true) e.failed = true
+  if (
+    e.failed &&
+    [
+      'authentication_failed',
+      'rate_limit',
+      'billing_error',
+      'invalid_request',
+      'server_error',
+      'permission_denied',
+    ].includes(x.category)
+  )
+    e.category = x.category
+  if (e.type === 'usage' || e.type === 'finish') {
+    for (const k of metricKeys)
+      if (x[k] != null) {
+        agentCheck(validCount(x[k]))
+        e[k] = x[k]
+      }
+    if (x.reportedMs != null) {
+      agentCheck(tick(x.reportedMs))
+      e.reportedMs = x.reportedMs
+    }
+  }
+  return e
+}
+function agentReader(provider, clock = 'order') {
+  agentCheck(isAgent(provider) && ['order', 'receipt'].includes(clock))
+  const events = [],
+    refs = new Map(),
+    done = new Set()
+  let serial = 0,
+    records = 0,
+    terminal = false,
+    started = false,
+    sessionId,
+    turnOpen = false
+  const send = (event, ms) => {
+    agentCheck(events.length < 12000, 'Too many projected events')
+    events.push(cleanEvent({ ...event, ms }, clock, events.at(-1)?.ms ?? 0))
+  }
+  function tool(id, kind, open, failed, ms) {
+    agentCheck(typeof id === 'string' && id.length > 0 && id.length <= 512, 'Missing tool ID')
+    const key = id
+    if (done.has(key)) return
+    if (open && refs.has(key)) return
+    if (!refs.has(key))
+      refs.set(key, {
+        ref: ++serial,
+        tool: toolsMap.get(kind) || (kind?.startsWith?.('mcp__') ? 'MCP' : 'Tool'),
+      })
+    send({ type: open ? 'tool.start' : 'tool.end', ...refs.get(key), failed }, ms)
+    if (!open) done.add(key)
+  }
+  function add(x, ms) {
+    agentCheck(++records <= 100000 && x && typeof x.type === 'string', 'Expected one CLI event per line')
+    const ty = x.type
+    if (provider === 'codex') {
+      agentCheck(
+        !['system', 'assistant', 'user', 'result', 'stream_event'].includes(ty),
+        'Mixed CLI streams',
+      )
+      if (ty === 'thread.started') {
+        agentCheck(!started && !events.length, 'Use one session per file')
+        send({ type: 'session' }, ms)
+        started = true
+      } else if (ty === 'turn.started') {
+        agentCheck(!turnOpen, 'Overlapping turns')
+        turnOpen = true
+        terminal = false
+        refs.clear()
+        done.clear()
+        send({ type: 'turn' }, ms)
+      } else if (ty === 'item.started' || ty === 'item.completed') {
+        const it = x.item
+        agentCheck(typeof it?.type === 'string')
+        if (toolsMap.has(it.type))
+          tool(
+            it.id,
+            it.type,
+            ty === 'item.started',
+            it.status === 'failed' ||
+              it.status === 'declined' ||
+              (Number.isInteger(it.exit_code) && it.exit_code !== 0) ||
+              !!it.error,
+            ms,
+          )
+        else if (it.type === 'agent_message' && ty === 'item.completed') send({ type: 'reply' }, ms)
+      } else if (ty === 'turn.completed' || ty === 'turn.failed') {
+        agentCheck(!terminal, 'Duplicate terminal event')
+        send({ type: 'finish', failed: ty === 'turn.failed', ...projectUsage(x.usage, provider) }, ms)
+        terminal = true
+        turnOpen = false
+      } else if (ty === 'error') send({ type: 'error', failed: true }, ms)
+    } else {
+      agentCheck(!/^(thread|turn|item)\./.test(ty), 'Mixed CLI streams')
+      if (x.session_id && !x.parent_tool_use_id) {
+        agentCheck(
+          typeof x.session_id === 'string' && (!sessionId || sessionId === x.session_id),
+          'Use one session per file',
+        )
+        sessionId = x.session_id
+      }
+      if (ty === 'system' && x.subtype === 'init') {
+        agentCheck(!started, 'Use one session per file')
+        started = true
+        send({ type: 'session' }, ms)
+      } else if (ty === 'system' && x.subtype === 'api_retry') send({ type: 'retry' }, ms)
+      else if (ty === 'assistant' || ty === 'user') {
+        const blocks = x.message?.content
+        let reply = false
+        if (Array.isArray(blocks))
+          for (const b of blocks) {
+            if (ty === 'assistant' && b?.type === 'text') reply = true
+            if (ty === 'assistant' && b?.type === 'tool_use') tool(b.id, b.name, true, false, ms)
+            if (ty === 'user' && b?.type === 'tool_result')
+              tool(b.tool_use_id, null, false, b.is_error === true, ms)
+          }
+        if (reply || x.error) send({ type: 'reply', failed: !!x.error, category: x.error }, ms)
+      } else if (ty === 'result') {
+        agentCheck(!terminal, 'Use one Claude result per file')
+        send(
+          {
+            type: 'finish',
+            failed: x.is_error === true || (x.subtype != null && x.subtype !== 'success'),
+            ...projectUsage(x.usage, provider),
+            reportedMs: x.duration_ms,
+          },
+          ms,
+        )
+        terminal = true
+      }
+      // Deliberately skip stream_event deltas, messages' cumulative usage and
+      // hook payloads. The result usage is the single accounting boundary.
+    }
+  }
+  return { add, snapshot: () => ({ format: AGENT_FORMAT, provider, clock, events: events.slice() }) }
+}
+function agentSummary(input) {
+  const { provider, clock } = input
+  agentCheck(
+    input.format === AGENT_FORMAT &&
+      isAgent(provider) &&
+      ['receipt', 'order'].includes(clock) &&
+      Array.isArray(input.events) &&
+      input.events.length > 0 &&
+      input.events.length <= 12000,
+    'Expected 1–12000 agent events',
+  )
+  const events = [],
+    tools = [],
+    byRef = new Map(),
+    usage = {},
+    failures = []
+  let complete = false,
+    reportedMs = null,
+    missing = false,
+    turns = 0
+  for (const x of input.events) {
+    const i = events.length
+    const e = cleanEvent(x, clock, events.at(-1)?.ms ?? 0)
+    events.push(e)
+    if (e.type === 'turn') complete = false
+    if (e.failed) failures.push(i)
+    if (e.type === 'tool.start') {
+      agentCheck(!byRef.has(e.ref), 'Duplicate tool start')
+      const entry = { ref: e.ref, tool: e.tool, start: i, end: null }
+      byRef.set(e.ref, entry)
+      tools.push(entry)
+    }
+    if (e.type === 'tool.end') {
+      const entry = byRef.get(e.ref)
+      if (!entry) {
+        const orphan = { ref: e.ref, tool: e.tool, start: null, end: i, failed: !!e.failed }
+        tools.push(orphan)
+        byRef.set(e.ref, orphan)
+      } else {
+        agentCheck(entry.end === null && entry.tool === e.tool, 'Invalid tool pairing')
+        entry.end = i
+        entry.failed = !!e.failed
+        if (clock === 'receipt') entry.duration = e.ms - events[entry.start].ms
+      }
+    }
+    if (e.type === 'finish') {
+      turns++
+      complete = true
+      if (e.input == null || e.output == null) missing = true
+      for (const k of metricKeys)
+        if (e[k] != null) {
+          usage[k] = (usage[k] || 0) + e[k]
+          agentCheck(Number.isSafeInteger(usage[k]))
+        }
+      if (e.reportedMs != null) reportedMs = e.reportedMs
+    }
+  }
+  const data = { format: AGENT_FORMAT, provider, clock, events }
+  const tokens = turns && !missing && complete ? usage.input + usage.output : null
+  if (tokens != null) agentCheck(Number.isSafeInteger(tokens))
+  return {
+    data,
+    tools,
+    usage,
+    failures,
+    tokens,
+    turns,
+    complete,
+    unpaired: tools.filter((t) => t.start == null || t.end == null).length,
+    reportedMs,
+    elapsed: clock === 'receipt' ? events.at(-1).ms : null,
+  }
+}
+function parseAgent(text, force) {
+  agentCheck(
+    typeof text === 'string' && new TextEncoder().encode(text).length <= 8 * 1024 * 1024,
+    'Input exceeds 8 MiB',
+  )
+  const stripped = text.replace(/^\uFEFF/, '').trim()
+  let docs
+  try {
+    const data = JSON.parse(stripped)
+    if (data?.format === AGENT_FORMAT) return agentSummary(data)
+    docs = Array.isArray(data) ? data : [data]
+  } catch (e) {
+    if (!(e instanceof SyntaxError)) throw e
+    try {
+      docs = stripped
+        .split(/\r?\n/)
+        .filter((l) => l.trim())
+        .map((l) => JSON.parse(l))
+    } catch {
+      throw Error('Invalid JSON / JSONL')
+    }
+  }
+  if (!docs.length) return null
+  const provider =
+    force ||
+    (docs.some((d) => /^(thread|turn|item)\./.test(d?.type))
+      ? 'codex'
+      : docs.some(
+            (d) =>
+              (d?.type === 'system' && d.subtype === 'init') ||
+              d?.type === 'result' ||
+              (d?.type === 'assistant' && d.message),
+          )
+        ? 'claude'
+        : null)
+  if (!provider) return null
+  const reader = agentReader(provider)
+  for (const x of docs) reader.add(x)
+  return agentSummary(reader.snapshot())
+}
+
+// Metadata-only session viewer. No scheduling edges inferred from CLI order.
+const demoAgent = (provider) => {
+  const codex = provider === 'codex'
+  const pairs = codex
+    ? ['Shell', 'MCP', 'Shell', 'Write', 'Shell']
+    : ['Read', 'Search', 'Read', 'Write', 'Shell']
+  const events = [{ type: 'session', ms: 0 }]
+  if (codex) events.push({ type: 'turn', ms: 120 })
+  const tool = (i, a, b) => {
+    events.push(
+      { type: 'tool.start', tool: pairs[i], ref: i + 1, ms: a },
+      { type: 'tool.end', tool: pairs[i], ref: i + 1, ms: b },
+    )
+  }
+  tool(0, 810, 1390)
+  tool(1, 910, 3270)
+  tool(2, 3610, 4200)
+  events.push({ type: 'reply', ms: 5060 })
+  tool(3, 5590, 6200)
+  tool(4, 6880, 9490)
+  events.push(
+    { type: 'reply', ms: 11020 },
+    {
+      type: 'finish',
+      ms: 11130,
+      ...(codex
+        ? { input: 14400, output: 1710, cached: 10880, reasoning: 312 }
+        : { input: 8750, output: 1380, cached: 4460, created: 1750, reportedMs: 11750 }),
+    },
+  )
+  return agentSummary({
+    format: 'spanwake.agent/1',
+    provider,
+    clock: 'receipt',
+    events: events.sort((a, b) => a.ms - b.ms),
+  })
+}
+const sessions = [demoAgent('codex'), demoAgent('claude')]
+let sessionIndex = 0,
+  eventIndex = 0,
+  agentTimer = null,
+  agentLive = false,
+  liveSlot = -1,
+  liveFail = false
+const vendor = (p) => (p === 'codex' ? 'Codex' : 'Claude Code')
+const currentAgent = () => sessions[sessionIndex]
+const agentName = (i) =>
+  vendor(sessions[i].data.provider) +
+  ' · ' +
+  (i < 2
+    ? t('Simulation', '模拟')
+    : i === liveSlot && agentLive
+      ? t('Live', '实时')
+      : t('Run ', '记录 ') + (i - 1))
+const showCount = (n) => (n == null ? '—' : fmt(n))
+function eventLabel(e) {
+  if (e.category === 'authentication_failed') return t('Authentication failed', '客户端认证失败')
+  if (e.tool)
+    return (
+      e.tool +
+      ' #' +
+      e.ref +
+      ' · ' +
+      (e.type === 'tool.start'
+        ? t('Started', '开始')
+        : e.failed
+          ? t('Failed', '失败')
+          : t('Finished', '结束'))
+    )
+  return {
+    session: t('Session opened', '会话开始'),
+    turn: t('Turn started', '轮次开始'),
+    reply: t('Response observed', '收到响应'),
+    finish: e.failed ? t('Run failed', '运行失败') : t('Result received', '收到结果'),
+    retry: t('API retry', 'API 重试'),
+    error: t('Provider error', '服务错误'),
+    usage: t('Usage', '用量'),
+    cancelled: t('Cancelled', '已取消'),
+  }[e.type]
+}
+const place = (x) => Math.min(100, Math.max(0, x * 100)) + '%'
+const counter = (k, v, c) =>
+  '<div class="kv"><span><i class="dot" style="--c:' +
+  c +
+  '"></i> ' +
+  k +
+  '</span><b>' +
+  showCount(v) +
+  '</b></div>'
+function agentView() {
+  const a = currentAgent(),
+    { data, usage, tools, elapsed, reportedMs, failures, unpaired, tokens } = a
+  const events = data.events,
+    clock = data.clock === 'receipt',
+    length = events.length
+  const unit = clock && elapsed > 0 ? (i) => events[i].ms / elapsed : (i) => i / Math.max(1, length - 1)
+  const timeAt = (i) => (clock ? dur(events[i].ms) : '#' + (i + 1))
+  const codex = data.provider === 'codex',
+    active = agentLive && sessionIndex === liveSlot
+  const unseen = tools.filter((x) => x.duration != null).sort((a, b) => b.duration - a.duration)[0]
+  const cached = usage.cached ?? 0,
+    created = usage.created ?? 0,
+    plain = Math.max(0, (usage.input ?? 0) - cached - created)
+  const factor = 1 / Math.max(1, cached + created + plain + (usage.output ?? 0))
+  const ring =
+    'conic-gradient(#62e7d6 0 ' +
+    place(cached * factor) +
+    ', #f0ae75 0 ' +
+    place((cached + created) * factor) +
+    ', #699eff 0 ' +
+    place((cached + created + plain) * factor) +
+    ', #b797ff 0)'
+  const badge = active
+    ? t('Live', '实时')
+    : !a.complete
+      ? t('Incomplete', '未完成')
+      : failures.length || unpaired
+        ? t('Check events', '检查异常')
+        : t('Complete', '已完成')
+  const showing =
+    tools.length > 14 ? Math.max(0, tools.findIndex((z) => (z.end ?? z.start) >= eventIndex) - 2) : 0
+  const start =
+    tools.length <= 14
+      ? 0
+      : Math.min(
+          tools.length - 14,
+          showing === 0 && eventIndex >= length - 1 ? tools.length - 14 : showing,
+        )
+  const lanes = tools.slice(start, start + 14)
+  const lane = (tool) => {
+    const i = tool.start ?? tool.end,
+      j = tool.end ?? i
+    const color = tool.failed
+      ? '#ff8a87'
+      : tool.tool === 'Shell'
+        ? '#67efdb'
+        : tool.tool === 'MCP' || tool.tool === 'Read'
+          ? '#80aafe'
+          : '#bd9eff'
+    return (
+      '<button class="lane" data-a="ev' +
+      i +
+      '" data-from="' +
+      i +
+      '" data-to="' +
+      j +
+      '" style="--c:' +
+      color +
+      '"><span class="ell">' +
+      tool.tool +
+      ' <small>#' +
+      tool.ref +
+      '</small></span><span class="rail"><i style="left:' +
+      place(unit(i)) +
+      ';width:' +
+      place(unit(j) - unit(i)) +
+      '"></i></span><span class="mono">' +
+      (tool.failed
+        ? t('Failed', '失败')
+        : tool.start == null || tool.end == null
+          ? '…'
+          : tool.duration != null
+            ? dur(tool.duration)
+            : '#' + (i + 1) + '–' + (j + 1)) +
+      '</span></button>'
+    )
+  }
+  const status = events.some((e) => e.category === 'authentication_failed')
+    ? t('Authentication failed · check CLI sign-in', '客户端认证失败，请检查登录状态')
+    : failures.length
+      ? t('Events with error flags', '事件带有错误标记') + ' × ' + failures.length
+      : unpaired
+        ? t('Missing start or result', '缺少开始或结果') + ' × ' + unpaired
+        : unseen
+          ? t('Longest observed tool interval', '最长工具观测区间') +
+            ' · ' +
+            unseen.tool +
+            ' #' +
+            unseen.ref +
+            ' / ' +
+            dur(unseen.duration)
+          : t('No paired tool timings', '没有可计时的工具配对')
+  app.innerHTML =
+    '<div class="heading"><div><div class="title">' +
+    button('sessions', esc(agentName(sessionIndex)) + icon('down'), 'choose') +
+    '</div><div class="subtitle"><span class="tag green">' +
+    badge +
+    '</span>' +
+    length +
+    t(' events', ' 个事件') +
+    ' · ' +
+    (clock ? t('Receipt clock', '接收时间') : t('Order only', '只有事件顺序')) +
+    '</div></div><div class="stats">' +
+    stat('time', t('Observed', '观测区间'), elapsed == null ? '—' : dur(elapsed)) +
+    stat('tool', t('Tool calls', '工具调用'), tools.length) +
+    stat('layers', t('Tokens', '词元'), showCount(tokens)) +
+    stat('impact', t('Error flags', '错误标记'), failures.length) +
+    '</div></div>' +
+    '<div class="board agentboard"><section class="panel band"><div class="linehead split"><h2>' +
+    icon('chart') +
+    t('Tool intervals', '工具区间') +
+    '</h2><div class="row">' +
+    button('demo0', 'Codex', 'chip' + (sessionIndex === 0 ? ' on' : '')) +
+    button('demo1', 'Claude Code', 'chip' + (sessionIndex === 1 ? ' on' : '')) +
+    '</div></div>' +
+    '<div class="arows"><div class="lane ruler"><span>' +
+    t('Tool', '工具') +
+    '</span><div class="split">' +
+    [0, 0.25, 0.5, 0.75, 1]
+      .map(
+        (f) =>
+          '<span>' +
+          (!clock || !elapsed
+            ? '#' + (1 + Math.round(f * (length - 1)))
+            : dur(elapsed * f).replace(' ', '')) +
+          '</span>',
+      )
+      .join('') +
+    '</div><span>' +
+    (clock ? t('Interval', '区间') : t('Events', '事件')) +
+    '</span></div>' +
+    (lanes.length
+      ? lanes.map(lane).join('')
+      : '<p class="none">' +
+        t(
+          'No tool calls in this stream. Inspect the event list below.',
+          '此记录中没有工具调用，可查看下方事件列表。',
+        ) +
+        '</p>') +
+    (tools.length > 14
+      ? '<small>' +
+        t('Showing tool calls ', '显示工具 ') +
+        (start + 1) +
+        '–' +
+        (start + lanes.length) +
+        ' / ' +
+        tools.length +
+        '</small>'
+      : '') +
+    '</div>' +
+    '<div class="signal">' +
+    icon('replay') +
+    ' <span class="' +
+    (failures.length ? 'red' : '') +
+    '">' +
+    status +
+    '</span></div>' +
+    '<div class="dock">' +
+    button('eventPlay', icon('play'), 'play', t('Step through events', '逐个播放事件')) +
+    '<span id="eventTime"></span><input type="range" id="eventSeek" min="0" max="' +
+    (length - 1) +
+    '" value="' +
+    eventIndex +
+    '" aria-label="Event"><span id="eventNum"></span></div></section>' +
+    '<section class="panel detail tokenbox"><h2>' +
+    icon('layers') +
+    t('Token composition', '词元构成') +
+    '</h2><div class="ring" style="background:' +
+    (tokens ? ring : '#293141') +
+    '"><div><b>' +
+    showCount(tokens) +
+    '</b><small>' +
+    t('Tokens', '词元') +
+    '</small></div></div>' +
+    counter(t('Input excl. cache', '输入（不含缓存）'), usage.input == null ? null : plain, '#699eff') +
+    counter(t('Cache read', '缓存读取'), usage.cached, '#62e7d6') +
+    counter(t('Cache write', '缓存写入'), usage.created, '#f0ae75') +
+    counter(t('Output', '输出'), usage.output, '#b797ff') +
+    '<p>' +
+    t('Final usage only. Cached tokens are counted once.', '仅按最终用量统计，缓存只计一次。') +
+    (reportedMs != null ? t(' CLI duration: ', ' 客户端报告时长 ') + dur(reportedMs) : '') +
+    '</p></section>' +
+    '<section class="panel"><div class="linehead split"><h2>' +
+    icon('graph') +
+    t('Event stream', '事件流') +
+    '</h2><small>' +
+    t('Metadata only', '仅元数据') +
+    '</small></div><div id="events"></div></section>' +
+    '<section class="panel detail"><h2>' +
+    icon('tool') +
+    t('Connect a CLI', '连接客户端') +
+    '</h2><small>' +
+    t('Run from the Spanwake kit', '在 Spanwake 工具包目录运行') +
+    '</small><pre id="recipe">' +
+    esc('echo "Reply OK" | node capture.mjs ' + data.provider + ' --run --live --html run.html') +
+    '</pre><p>' +
+    t(
+      'Uses your signed-in CLI. Normal provider usage applies. Use a new filename for each run.',
+      '调用已登录的客户端，按原服务消耗用量。每次请换新文件名。',
+    ) +
+    '</p>' +
+    '<a href="https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip" target="_blank" rel="noreferrer">' +
+    t('Download recorder kit ↗', '下载采集工具包 ↗') +
+    '</a><p>' +
+    t(
+      'Drop a JSONL stream here or use Import trace. No prompts, commands, responses or paths in the export.',
+      '可直接拖入 JSONL 或点击导入。导出不含提示词、命令、回答和路径。',
+    ) +
+    '</p></section></div>' +
+    '<div class="info">' +
+    (clock
+      ? t(
+          'Timing measures event arrival at the recorder, including possible buffering.',
+          '计时基于事件到达采集器的时间，可能包含缓冲延迟。',
+        )
+      : t(
+          'The raw stream has no receipt clock. Positions show sequence, never estimated durations.',
+          '原始事件流没有采集时钟，位置仅表示顺序，不估算毫秒。',
+        )) +
+    ' ' +
+    t(
+      'Playback advances one event per step. For causal analysis use an explicit DAG in Replay.',
+      '回放每步前进一个事件。因果优化分析需在回放中提供明确的依赖图。',
+    ) +
+    '</div>'
+  if (liveFail)
+    app.insertAdjacentHTML(
+      'afterbegin',
+      '<p class="red">' +
+        t('Live stream ended without a final snapshot.', '实时流中断，未收到最终快照。') +
+        '</p>',
+    )
+  paintEvents()
+}
+function paintEvents() {
+  const a = currentAgent(),
+    events = a.data.events,
+    n = events.length,
+    idx = eventIndex
+  const ratio = a.elapsed ? events[idx].ms / a.elapsed : idx / Math.max(n - 1, 1)
+  $('#eventTime').textContent = a.elapsed == null ? '#' + (idx + 1) : dur(events[idx].ms)
+  $('#eventNum').textContent = idx + 1 + ' / ' + n
+  $('.arows').style.setProperty('--head', place(ratio))
+  $('#eventSeek').value = idx
+  $('#eventSeek').style.setProperty('--pct', place(idx / Math.max(n - 1, 1)))
+  $('[data-a="eventPlay"]').innerHTML = icon(agentTimer ? 'pause' : 'play')
+  const start = Math.max(0, Math.min(idx - 4, n - 80))
+  const list = $('#events')
+  list.innerHTML = events
+    .slice(start, start + 80)
+    .map((e, k) => {
+      const i = k + start
+      return (
+        '<button class="evt ' +
+        (idx === i ? 'marked' : '') +
+        '" data-a="ev' +
+        i +
+        '"><small class="mono">#' +
+        (i + 1) +
+        '</small><i class="dot" style="--c:' +
+        (e.failed ? '#ff8a87' : e.tool ? '#78afff' : '#63ecd7') +
+        '"></i><span class="ell ' +
+        (e.failed ? 'red' : '') +
+        '">' +
+        eventLabel(e) +
+        '</span><span class="mono muted">' +
+        (e.ms == null ? '—' : dur(e.ms)) +
+        '</span></button>'
+      )
+    })
+    .join('')
+  const selected = list.querySelector('.marked')
+  list.scrollTop = Math.max(0, selected.offsetTop - 3 * selected.offsetHeight)
+  for (const lane of document.querySelectorAll('.lane[data-from]'))
+    lane.classList.toggle('marked', +lane.dataset.from <= idx && idx <= +lane.dataset.to)
+}
+function stopAgent() {
+  clearInterval(agentTimer)
+  agentTimer = null
+}
+function jumpAgent(i) {
+  eventIndex = i
+  if (currentAgent().tools.length > 14) agentView()
+  else paintEvents()
+}
+function addAgent(report, live = false) {
+  if (live && liveSlot >= 0) sessions[liveSlot] = report
+  else {
+    if (sessions.length >= 32) throw Error('Session limit: reload to clear')
+    sessions.push(report)
+    if (live) liveSlot = sessions.length - 1
+  }
+  if (live && view !== 'agents') return
+  sessionIndex = live ? liveSlot : sessions.length - 1
+  eventIndex = report.data.events.length - 1
+  view = 'agents'
+  render()
+}
+function agentClick(key) {
+  if (key === 'sessions') {
+    dlg.innerHTML =
+      '<div class="split"><h2>' +
+      t('Agent runs', '智能体记录') +
+      '</h2>' +
+      button('close', icon('x'), 'sq', 'Close') +
+      '</div>' +
+      sessions
+        .map((a, i) =>
+          button(
+            'demo' + i,
+            esc(agentName(i)) +
+              '<span class="tag">' +
+              a.data.events.length +
+              t(' events', ' 个事件') +
+              '</span>',
+            'choice',
+          ),
+        )
+        .join('')
+    dlg.showModal()
+  } else if (/^demo\d+$/.test(key)) {
+    dlg.close()
+    sessionIndex = +key.slice(4)
+    eventIndex = currentAgent().data.events.length - 1
+    render()
+  } else if (/^ev\d+$/.test(key)) {
+    stopAgent()
+    jumpAgent(+key.slice(2))
+  } else if (key === 'eventPlay') {
+    if (agentTimer) {
+      stopAgent()
+      paintEvents()
+      return
+    }
+    const n = currentAgent().data.events.length
+    if (eventIndex >= n - 1) eventIndex = 0
+    agentTimer = setInterval(() => {
+      if (eventIndex + 1 >= n - 1) stopAgent()
+      jumpAgent(Math.min(n - 1, eventIndex + 1))
+    }, 570)
+    paintEvents()
+  }
+}
+function bootAgent() {
+  eventIndex = currentAgent().data.events.length - 1
+  if (boot?.live) {
+    agentLive = true
+    view = 'agents'
+    const feed = new EventSource('events')
+    feed.onmessage = (e) => {
+      const { data, done } = JSON.parse(e.data)
+      if (done) {
+        agentLive = false
+        feed.close()
+      }
+      if (data?.events?.length) addAgent(agentSummary(data), true)
+      else if (done) {
+        liveFail = true
+        render()
+      }
+    }
+    feed.onerror = () => {
+      agentLive = false
+      liveFail = true
+      feed.close()
+      render()
+    }
+  } else if (boot) addAgent(agentSummary(boot))
+  else if (location.hash === '#agents') view = 'agents'
+}
+
 const $ = (s) => document.querySelector(s),
   app = $('#app'),
   dlg = $('#dialog')
@@ -1546,6 +2575,7 @@ const button = (a, label, cls = '', title = '') =>
 const stat = (k, name, v) =>
   '<div class="stat"><small>' + icon(k) + name + '</small><b>' + v + '</b></div>'
 function render() {
+  stopAgent()
   cancelAnimationFrame(anim)
   playing = false
   dirty = true
@@ -1555,12 +2585,18 @@ function render() {
     '<div>' +
     brand +
     '<nav>' +
-    ['replay', 'impact', 'compare', 'guide']
+    ['replay', 'agents', 'impact', 'compare', 'guide']
       .map((k, i) =>
         button(
           k,
-          icon(k) +
-            [t('Replay', '回放'), t('Optimize', '优化'), t('Compare', '对比'), t('Guide', '指南')][i],
+          icon(k === 'agents' ? 'agent' : k) +
+            [
+              t('Replay', '回放'),
+              t('Agents', '智能体'),
+              t('Optimize', '优化'),
+              t('Compare', '对比'),
+              t('Guide', '指南'),
+            ][i],
           view === k ? 'active' : '',
         ),
       )
@@ -1574,6 +2610,19 @@ function render() {
     button('import', icon('upload') + t('Import trace', '导入轨迹'), 'primary') +
     '</div></div>'
   document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  if (view === 'agents') {
+    if (boot?.live && liveSlot < 0) {
+      app.innerHTML =
+        '<div class="heading"><h1>' +
+        vendor(boot.live) +
+        ' · ' +
+        (liveFail ? t('Stream unavailable', '事件流未连接') : t('Waiting for events…', '等待事件…')) +
+        '</h1></div>'
+      return
+    }
+    agentView()
+    return
+  }
   if (view === 'guide') {
     guide()
     return
@@ -2444,7 +3493,16 @@ function guide() {
     ) +
     '</p>' +
     '<h2>' +
-    t('04  ·  Limits & privacy', '04  ·  限制与隐私') +
+    t('04  ·  Codex & Claude Code', '04  ·  Codex 与 Claude Code') +
+    '</h2><p>' +
+    t(
+      'Drop the output of codex exec --json or claude -p --verbose --output-format stream-json into Agents. Raw files show sequence only. Use the recorder for live events and measured arrival intervals.',
+      '将 codex exec --json 或 claude -p --verbose --output-format stream-json 输出的文件拖入页面。原始文件只显示顺序，采集器可以提供实时事件和接收时长。',
+    ) +
+    '</p><p>' +
+    button('agents', icon('agent') + t('Open Agents', '打开智能体'), 'primary') +
+    '</p><h2>' +
+    t('05  ·  Limits & privacy', '05  ·  限制与隐私') +
     '</h2><p>' +
     t(
       'No trace upload. Reload to clear imported runs. Export replaces names and IDs, keeping timing, shape, type, counts and error flags. Inspect before sharing. Predictions assume fixed waits, no resource contention changes and no retries added or removed. A zero-slack span is critical but may tie with another branch.',
@@ -2476,7 +3534,13 @@ async function ingest(file, side) {
   if (!file) return
   try {
     if (file.size > LIMIT) throw Error('8 MiB limit')
-    const next = parse(await file.text())
+    const text = await file.text(),
+      agent = parseAgent(text)
+    if (agent) {
+      addAgent(agent)
+      return
+    }
+    const next = parse(text)
     if (
       allRuns.length + next.length > 300 ||
       [...allRuns, ...next].reduce((n, x) => n + x.spans.length, 0) > 16000
@@ -2494,10 +3558,13 @@ async function ingest(file, side) {
   }
 }
 function download() {
-  const blob = new Blob([JSON.stringify(safeExport(run()), null, 2)], { type: 'application/json' })
+  const blob = new Blob(
+    [JSON.stringify(view === 'agents' ? currentAgent().data : safeExport(run()), null, 2)],
+    { type: 'application/json' },
+  )
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = 'spanwake-timing.json'
+  a.download = view === 'agents' ? 'spanwake-agent.json' : 'spanwake-timing.json'
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 10000)
 }
@@ -2511,6 +3578,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]')
   if (!b) return
   const a = b.dataset.a
+  if (view === 'agents') agentClick(a)
   if (/^inspect\d+$/.test(a)) {
     sel = +a.slice(7)
     group = false
@@ -2528,7 +3596,7 @@ document.addEventListener('click', (e) => {
     activate(+a.slice(1), mode)
     return
   }
-  if (['guide', 'impact', 'compare', 'replay'].includes(a)) {
+  if (['guide', 'agents', 'impact', 'compare', 'replay'].includes(a)) {
     view = a
     render()
     return
@@ -2568,6 +3636,10 @@ document.addEventListener('click', (e) => {
     $('#file').click()
   }
   if (a === 'export') {
+    if (view === 'agents') {
+      if (!boot?.live || liveSlot >= 0) download()
+      return
+    }
     if (view === 'guide') return download()
     download()
     toast(
@@ -2577,6 +3649,10 @@ document.addEventListener('click', (e) => {
 })
 document.addEventListener('input', (e) => {
   const el = e.target
+  if (el.id === 'eventSeek') {
+    stopAgent()
+    jumpAgent(+el.value)
+  }
   if (el.id === 'seek') {
     progress = el.value / 1000
     playing = false
@@ -2615,6 +3691,7 @@ document.addEventListener('keydown', (e) => {
     toggle()
   }
 })
+bootAgent()
 render()
 
 })();</script></body></html>
