@@ -1337,10 +1337,325 @@ nav button[data-a='agents'] svg {
     display: none;
   }
 }
+
+.dxBar,
+.dxBar label,
+.dxTabs,
+.dxRail,
+.dxRail div,
+.dxRail span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dxBar {
+  gap: 12px 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.dxBar .row {
+  margin-left: auto;
+}
+.dxBar select {
+  background: #141a25;
+  border: 1px solid #303947;
+  color: var(--ink);
+  max-width: 100%;
+}
+.dxTabs {
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0 16px;
+  gap: 20px;
+}
+.dxTabs button {
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 10px 3px;
+  color: var(--muted);
+}
+.dxTabs .selected {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.dxGrid,
+.dxStack,
+.dxPair {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+.dxGrid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
+}
+.dxPair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.dxBar + .dxPair {
+  margin-top: 16px;
+  align-items: start;
+}
+.dx {
+  padding: 19px 22px;
+}
+.dx > .split:first-child {
+  margin-bottom: 14px;
+}
+.dx p {
+  color: #a5b2c7;
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin-top: 9px;
+}
+.dx strong {
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dxCycle strong {
+  font-size: 14px;
+}
+.dxCycle + .dxCycle {
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 15px;
+}
+.dxMint,
+.dxLink {
+  color: var(--cyan);
+}
+.dxAmber {
+  color: #ffc08a;
+}
+.dxLink {
+  font: 12px var(--mono);
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #62ecda0d;
+}
+.dxGrid .dxStack > .dx:first-child {
+  background: linear-gradient(120deg, #101924, #10131d);
+}
+.dxRail {
+  margin: 14px 0;
+  color: var(--muted);
+  gap: 8px;
+}
+.dxRail div {
+  padding: 9px;
+  gap: 7px;
+  background: #0c121b;
+  border-radius: 9px;
+  border: 1px dashed #49556b;
+  flex: 1;
+  justify-content: center;
+}
+.dxRail div + div {
+  border-color: #82644f;
+  background: #ffb67208;
+}
+.dxRail span {
+  background: #1a314d;
+  color: #a8cfff;
+  padding: 6px 9px;
+  gap: 5px;
+  border-radius: 5px;
+  font: 13px var(--mono);
+}
+.dxRail span + span {
+  background: #2c2546;
+  color: #c9b5ff;
+}
+.dxRail small {
+  font: 11px var(--mono);
+}
+.dxRail svg {
+  width: 14px;
+}
+.dxTrack {
+  height: 9px;
+  border-radius: 6px;
+  background: #293345;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.dxTrack i {
+  height: 100%;
+  display: block;
+  background: var(--cyan);
+}
+.dxTrack .dxDup {
+  background: repeating-linear-gradient(115deg, #ffb779, #ffb779 6px, #e7975c 6px, #e7975c 9px);
+}
+.dxItem {
+  margin-top: 10px;
+  color: #c9d2e4;
+  font-size: 13px;
+}
+.dxAdvice {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 15px;
+  position: relative;
+  padding-left: 19px;
+}
+.dxAdvice:last-child {
+  padding-bottom: 1px;
+}
+.dxAdvice b {
+  font-weight: 600;
+}
+.dxAdvice:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8ca8ff;
+  box-shadow: 0 0 0 4px #a0b7ea0d;
+}
+.dxAdvice.high:before {
+  background: #ff907e;
+}
+.dxAdvice.medium:before {
+  background: #ffbe77;
+}
+.dxAdvice p {
+  font-size: 13.5px;
+  margin-top: 5px;
+}
+.dxTable {
+  overflow: auto;
+}
+.dxTable table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.dxTable td,
+.dxTable th {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.dxTable th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+.dxTable td:first-child,
+.dxTable th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.dxTable tr:hover {
+  background: #ffffff04;
+}
+@media (max-width: 1220px) {
+  header > div {
+    gap: 18px;
+  }
+  nav {
+    gap: 9px;
+  }
+}
+@media (max-width: 1090px) {
+  .tools .local {
+    display: none;
+  }
+  nav {
+    gap: 3px;
+  }
+  .dx {
+    padding: 16px;
+  }
+}
+@media (max-width: 960px) {
+  nav button svg {
+    display: none;
+  }
+  nav button {
+    padding: 0 4px;
+  }
+  .dxGrid,
+  .dxBar + .dxPair {
+    grid-template-columns: 100%;
+  }
+  .dxBar .row {
+    margin-left: 0;
+  }
+  .diagnosis .heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 810px) {
+  nav button {
+    font-size: 12px;
+    padding: 0 2px;
+  }
+  header > div {
+    gap: 10px;
+  }
+}
+@media (max-width: 720px) {
+  .dxBar {
+    gap: 10px;
+  }
+  .dxBar label {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .dxBar select {
+    flex: 1;
+    max-width: 76%;
+  }
+  .dxTabs {
+    gap: 12px;
+  }
+  .dxTabs button {
+    font-size: 12px;
+  }
+  .dxPair {
+    grid-template-columns: 100%;
+  }
+  .dxRail div {
+    flex: 1 0 100%;
+  }
+  .dx .split {
+    flex-wrap: wrap;
+  }
+  .diagnosis .stats {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .dx {
+    padding: 14px;
+  }
+  .dxGrid,
+  .dxStack,
+  .dxPair {
+    gap: 12px;
+  }
+}
+@media (max-width: 380px) {
+  nav button {
+    padding: 0 1px;
+    font-size: 11px;
+  }
+  .dxTabs {
+    gap: 6px;
+  }
+}
 </style></head>
 <body><header id="top"></header><main id="app"></main><dialog id="dialog"></dialog>
 <div role="status" id="notice" hidden></div><input type="file" accept=".json,.jsonl,.ndjson" hidden id="file">
 <script>(()=>{"use strict";const samples=["{\n  \"name\": \"Parallel code review\",\n  \"spans\": [\n    {\n      \"id\": \"s0\",\n      \"name\": \"Plan\",\n      \"kind\": \"agent\",\n      \"start\": 0,\n      \"duration\": 1300,\n      \"deps\": [],\n      \"input\": 1280,\n      \"output\": 260\n    },\n    {\n      \"id\": \"s1\",\n      \"name\": \"Search\",\n      \"kind\": \"retrieval\",\n      \"start\": 1400,\n      \"duration\": 3100,\n      \"deps\": [\n        \"s0\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"name\": \"Inspect\",\n      \"kind\": \"tool\",\n      \"start\": 1400,\n      \"duration\": 1500,\n      \"deps\": [\n        \"s0\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"name\": \"Tests\",\n      \"kind\": \"tool\",\n      \"start\": 1400,\n      \"duration\": 5200,\n      \"deps\": [\n        \"s0\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"name\": \"Rank\",\n      \"kind\": \"model\",\n      \"start\": 4600,\n      \"duration\": 2600,\n      \"deps\": [\n        \"s1\"\n      ],\n      \"input\": 4780,\n      \"output\": 910\n    },\n    {\n      \"id\": \"s5\",\n      \"name\": \"Review\",\n      \"kind\": \"model\",\n      \"start\": 3000,\n      \"duration\": 6700,\n      \"deps\": [\n        \"s2\"\n      ],\n      \"input\": 10920,\n      \"output\": 2210\n    },\n    {\n      \"id\": \"s6\",\n      \"name\": \"Verify\",\n      \"kind\": \"agent\",\n      \"start\": 9900,\n      \"duration\": 2250,\n      \"deps\": [\n        \"s4\",\n        \"s5\",\n        \"s3\"\n      ],\n      \"input\": 3010,\n      \"output\": 752\n    },\n    {\n      \"id\": \"s7\",\n      \"name\": \"Publish\",\n      \"kind\": \"task\",\n      \"start\": 12200,\n      \"duration\": 600,\n      \"deps\": [\n        \"s6\"\n      ]\n    }\n  ]\n}\n","{\n  \"name\": \"Compact review\",\n  \"spans\": [\n    {\n      \"id\": \"s0\",\n      \"name\": \"Plan\",\n      \"kind\": \"agent\",\n      \"start\": 0,\n      \"duration\": 1300,\n      \"deps\": [],\n      \"input\": 1280,\n      \"output\": 260\n    },\n    {\n      \"id\": \"s1\",\n      \"name\": \"Search\",\n      \"kind\": \"retrieval\",\n      \"start\": 1400,\n      \"duration\": 3100,\n      \"deps\": [\n        \"s0\"\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"name\": \"Inspect\",\n      \"kind\": \"tool\",\n      \"start\": 1400,\n      \"duration\": 1500,\n      \"deps\": [\n        \"s0\"\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"name\": \"Tests\",\n      \"kind\": \"tool\",\n      \"start\": 1400,\n      \"duration\": 5200,\n      \"deps\": [\n        \"s0\"\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"name\": \"Rank\",\n      \"kind\": \"model\",\n      \"start\": 4600,\n      \"duration\": 2600,\n      \"deps\": [\n        \"s1\"\n      ],\n      \"input\": 4780,\n      \"output\": 910\n    },\n    {\n      \"id\": \"s5\",\n      \"name\": \"Review\",\n      \"kind\": \"model\",\n      \"start\": 3000,\n      \"duration\": 3150,\n      \"deps\": [\n        \"s2\"\n      ],\n      \"input\": 5340,\n      \"output\": 2210\n    },\n    {\n      \"id\": \"s6\",\n      \"name\": \"Verify\",\n      \"kind\": \"agent\",\n      \"start\": 7400,\n      \"duration\": 2250,\n      \"deps\": [\n        \"s4\",\n        \"s5\",\n        \"s3\"\n      ],\n      \"input\": 3010,\n      \"output\": 752\n    },\n    {\n      \"id\": \"s7\",\n      \"name\": \"Publish\",\n      \"kind\": \"task\",\n      \"start\": 9700,\n      \"duration\": 600,\n      \"deps\": [\n        \"s6\"\n      ]\n    }\n  ]\n}\n","{\n  \"resourceSpans\": [\n    {\n      \"resource\": {\n        \"attributes\": [\n          {\n            \"key\": \"service.name\",\n            \"value\": {\n              \"stringValue\": \"spanwake-lab\"\n            }\n          }\n        ]\n      },\n      \"scopeSpans\": [\n        {\n          \"scope\": {\n            \"name\": \"demo\"\n          },\n          \"spans\": [\n            {\n              \"traceId\": \"b008b3b98d895154020f13f2de6ba2e1\",\n              \"spanId\": \"1c51c644aab7bf30\",\n              \"parentSpanId\": \"5a01aa470a1df84d\",\n              \"name\": \"Encode\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1798214516337766000\",\n              \"endTimeUnixNano\": \"1798214516343571900\",\n              \"attributes\": [\n                {\n                  \"key\": \"gen_ai.operation.name\",\n                  \"value\": {\n                    \"stringValue\": \"execute_tool\"\n                  }\n                },\n                {\n                  \"key\": \"gen_ai.tool.name\",\n                  \"value\": {\n                    \"stringValue\": \"Encode\"\n                  }\n                },\n                {\n                  \"key\": \"spanwake.depends_on\",\n                  \"value\": {\n                    \"arrayValue\": {}\n                  }\n                }\n              ],\n              \"flags\": 256\n            },\n            {\n              \"traceId\": \"b008b3b98d895154020f13f2de6ba2e1\",\n              \"spanId\": \"79334fcf274cf8f2\",\n              \"parentSpanId\": \"5a01aa470a1df84d\",\n              \"name\": \"Scan index\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1798214516343728000\",\n              \"endTimeUnixNano\": \"1798214516367182000\",\n              \"attributes\": [\n                {\n                  \"key\": \"gen_ai.operation.name\",\n                  \"value\": {\n                    \"stringValue\": \"execute_tool\"\n                  }\n                },\n                {\n                  \"key\": \"gen_ai.tool.name\",\n                  \"value\": {\n                    \"stringValue\": \"Scan index\"\n                  }\n                },\n                {\n                  \"key\": \"spanwake.depends_on\",\n                  \"value\": {\n                    \"arrayValue\": {\n                      \"values\": [\n                        {\n                          \"stringValue\": \"1c51c644aab7bf30\"\n                        }\n                      ]\n                    }\n                  }\n                }\n              ],\n              \"flags\": 256\n            },\n            {\n              \"traceId\": \"b008b3b98d895154020f13f2de6ba2e1\",\n              \"spanId\": \"f41dc9bba881f4e2\",\n              \"parentSpanId\": \"5a01aa470a1df84d\",\n              \"name\": \"Digest\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1798214516366852400\",\n              \"endTimeUnixNano\": \"1798214516368925500\",\n              \"attributes\": [\n                {\n                  \"key\": \"gen_ai.operation.name\",\n                  \"value\": {\n                    \"stringValue\": \"execute_tool\"\n                  }\n                },\n                {\n                  \"key\": \"gen_ai.tool.name\",\n                  \"value\": {\n                    \"stringValue\": \"Digest\"\n                  }\n                },\n                {\n                  \"key\": \"spanwake.depends_on\",\n                  \"value\": {\n                    \"arrayValue\": {\n                      \"values\": [\n                        {\n                          \"stringValue\": \"1c51c644aab7bf30\"\n                        }\n                      ]\n                    }\n                  }\n                }\n              ],\n              \"flags\": 256\n            },\n            {\n              \"traceId\": \"b008b3b98d895154020f13f2de6ba2e1\",\n              \"spanId\": \"1c890924422c0444\",\n              \"parentSpanId\": \"5a01aa470a1df84d\",\n              \"name\": \"Compress\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1798214516343782800\",\n              \"endTimeUnixNano\": \"1798214516392618600\",\n              \"attributes\": [\n                {\n                  \"key\": \"gen_ai.operation.name\",\n                  \"value\": {\n                    \"stringValue\": \"execute_tool\"\n                  }\n                },\n                {\n                  \"key\": \"gen_ai.tool.name\",\n                  \"value\": {\n                    \"stringValue\": \"Compress\"\n                  }\n                },\n                {\n                  \"key\": \"spanwake.depends_on\",\n                  \"value\": {\n                    \"arrayValue\": {\n                      \"values\": [\n                        {\n                          \"stringValue\": \"1c51c644aab7bf30\"\n                        }\n                      ]\n                    }\n                  }\n                }\n              ],\n              \"flags\": 256\n            },\n            {\n              \"traceId\": \"b008b3b98d895154020f13f2de6ba2e1\",\n              \"spanId\": \"1784cfcf4ebb69d5\",\n              \"parentSpanId\": \"5a01aa470a1df84d\",\n              \"name\": \"Report\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1798214516392728800\",\n              \"endTimeUnixNano\": \"1798214516392937900\",\n              \"attributes\": [\n                {\n                  \"key\": \"gen_ai.operation.name\",\n                  \"value\": {\n                    \"stringValue\": \"execute_tool\"\n                  }\n                },\n                {\n                  \"key\": \"gen_ai.tool.name\",\n                  \"value\": {\n                    \"stringValue\": \"Report\"\n                  }\n                },\n                {\n                  \"key\": \"spanwake.depends_on\",\n                  \"value\": {\n                    \"arrayValue\": {\n                      \"values\": [\n                        {\n                          \"stringValue\": \"79334fcf274cf8f2\"\n                        },\n                        {\n                          \"stringValue\": \"1c890924422c0444\"\n                        },\n                        {\n                          \"stringValue\": \"f41dc9bba881f4e2\"\n                        }\n                      ]\n                    }\n                  }\n                }\n              ],\n              \"flags\": 256\n            },\n            {\n              \"traceId\": \"b008b3b98d895154020f13f2de6ba2e1\",\n              \"spanId\": \"5a01aa470a1df84d\",\n              \"name\": \"Local corpus audit\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1798214516337698200\",\n              \"endTimeUnixNano\": \"1798214516392967200\",\n              \"flags\": 256\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}\n"];
+const agentCases=[{"format":"spanwake.agent/1","provider":"codex","clock":"receipt","model":"Model A","events":[{"type":"session","ms":0},{"type":"turn","ms":140},{"type":"tool.start","ms":300,"tool":"Search","ref":1,"callGroup":1},{"type":"tool.end","ms":760,"tool":"Search","ref":1,"callGroup":1,"textGroup":1,"bytes":2048},{"type":"tool.start","ms":880,"tool":"Read","ref":2,"callGroup":2},{"type":"tool.end","ms":1450,"tool":"Read","ref":2,"callGroup":2,"textGroup":2,"bytes":12288},{"type":"tool.start","ms":1800,"tool":"MCP","ref":3,"callGroup":3,"endpoint":1},{"type":"tool.end","ms":3240,"tool":"MCP","ref":3,"callGroup":3,"endpoint":1,"textGroup":3,"bytes":6144},{"type":"tool.start","ms":3340,"tool":"Shell","ref":4,"callGroup":4},{"type":"tool.end","ms":3780,"tool":"Shell","ref":4,"callGroup":4,"textGroup":4,"bytes":2048},{"type":"tool.start","ms":4150,"tool":"MCP","ref":5,"callGroup":3,"endpoint":1},{"type":"tool.end","ms":5750,"tool":"MCP","ref":5,"callGroup":3,"endpoint":1,"textGroup":3,"bytes":6144},{"type":"tool.start","ms":5880,"tool":"Shell","ref":6,"callGroup":4},{"type":"tool.end","ms":6320,"tool":"Shell","ref":6,"callGroup":4,"textGroup":4,"bytes":2048},{"type":"tool.start","ms":6700,"tool":"MCP","ref":7,"callGroup":3,"endpoint":1},{"type":"tool.end","ms":8480,"tool":"MCP","ref":7,"callGroup":3,"endpoint":1,"textGroup":3,"bytes":6144},{"type":"tool.start","ms":8700,"tool":"Shell","ref":8,"callGroup":4},{"type":"tool.end","ms":9140,"tool":"Shell","ref":8,"callGroup":4,"textGroup":4,"bytes":2048},{"type":"tool.start","ms":9460,"tool":"Read","ref":9,"callGroup":5},{"type":"tool.end","ms":10180,"tool":"Read","ref":9,"callGroup":5,"textGroup":2,"bytes":12288},{"type":"tool.start","ms":10800,"tool":"Write","ref":10,"callGroup":6},{"type":"tool.end","ms":11730,"tool":"Write","ref":10,"callGroup":6,"textGroup":5,"bytes":256},{"type":"reply","ms":12400},{"type":"finish","ms":12800,"input":14400,"output":1710,"cached":2160,"reasoning":312}]},{"format":"spanwake.agent/1","provider":"claude","clock":"receipt","model":"Model B","events":[{"type":"session","ms":0},{"type":"turn","ms":140},{"type":"tool.start","ms":250,"tool":"Search","ref":1,"callGroup":1},{"type":"tool.end","ms":650,"tool":"Search","ref":1,"callGroup":1,"textGroup":1,"bytes":2048},{"type":"tool.start","ms":850,"tool":"Read","ref":2,"callGroup":2},{"type":"tool.end","ms":1650,"tool":"Read","ref":2,"callGroup":2,"textGroup":2,"bytes":12288},{"type":"tool.start","ms":2020,"tool":"MCP","ref":3,"callGroup":3,"endpoint":1},{"type":"tool.end","ms":2900,"tool":"MCP","ref":3,"callGroup":3,"endpoint":1,"textGroup":3,"bytes":6144},{"type":"tool.start","ms":3420,"tool":"Shell","ref":4,"callGroup":4},{"type":"tool.end","ms":3980,"tool":"Shell","ref":4,"callGroup":4,"textGroup":4,"bytes":2048},{"type":"tool.start","ms":5020,"tool":"Write","ref":5,"callGroup":5},{"type":"tool.end","ms":5620,"tool":"Write","ref":5,"callGroup":5,"textGroup":5,"bytes":256},{"type":"reply","ms":6180},{"type":"finish","ms":6400,"input":8750,"output":1380,"cached":4460,"created":1750,"reportedMs":6850}]}];
 // Spanwake. Pure analysis; no I/O, eval, dynamic imports or global state.
 const LIMIT = 8 * 1024 * 1024
 const maxN = 4000,
@@ -1663,6 +1978,89 @@ const boot=/*session*/null;
 // Prefix-safe, allowlist-only projection of CLI events. No provider object is ever
 // spread into a public artifact. Tool IDs are local map keys, never output.
 const AGENT_FORMAT = 'spanwake.agent/1'
+// Match by value within one session. Never export the dictionary or a reusable digest.
+function equalityIndex() {
+  const ids = new Map()
+  return (value) => {
+    if (!ids.has(value)) ids.set(value, ids.size + 1)
+    return ids.get(value)
+  }
+}
+function canonical(value, depth = 0) {
+  agentCheck(depth < 64, 'Tool arguments are too deeply nested')
+  if (Array.isArray(value)) return '[' + value.map((v) => canonical(v, depth + 1)).join(',') + ']'
+  if (value && typeof value === 'object')
+    return (
+      '{' +
+      Object.keys(value)
+        .sort()
+        .map((k) => JSON.stringify(k) + ':' + canonical(value[k], depth + 1))
+        .join(',') +
+      '}'
+    )
+  return JSON.stringify(value)
+}
+function resultText(value) {
+  if (typeof value === 'string') return value
+  if (
+    Array.isArray(value) &&
+    value.length &&
+    value.every((x) => x?.type === 'text' && typeof x.text === 'string')
+  )
+    return value.map((x) => x.text).join('\n')
+  return null
+}
+// Credit a result only for entire lines also present in an earlier result.
+// Skip first occurrences of identical lines within the current result as sources.
+// Never count a full duplicate again as a partial match.
+function lineOverlap(encoder) {
+  const seen = new Map()
+  const limit = 50000
+  return (text, event) => {
+    if (!text.includes('\n')) return {}
+    let overlap = 0,
+      source = null
+    for (const [line] of text.matchAll(/[^\n]*\n|[^\n]+$/g)) {
+      if (line.length < 16) continue
+      const earlier = seen.get(line)
+      if (earlier) {
+        if (earlier.event === event) continue
+        overlap += earlier.bytes
+        source ??= earlier.event
+      } else if (seen.size < limit) {
+        const bytes = encoder.encode(line).length
+        if (bytes >= 64) seen.set(line, { bytes, event })
+      }
+    }
+    return overlap ? { overlap, source } : {}
+  }
+}
+const modelFamilies = [
+  'GPT',
+  'GPT Codex',
+  'Claude Opus',
+  'Claude Sonnet',
+  'Claude Haiku',
+  'Claude',
+  'Other',
+  'Model A',
+  'Model B',
+  'Model C',
+  'Unknown',
+]
+function family(m) {
+  if (typeof m !== 'string' || !m) return 'Unknown'
+  if (/^claude/i.test(m))
+    return /opus/i.test(m)
+      ? 'Claude Opus'
+      : /sonnet/i.test(m)
+        ? 'Claude Sonnet'
+        : /haiku/i.test(m)
+          ? 'Claude Haiku'
+          : 'Claude'
+  if (/^gpt/i.test(m)) return /codex/i.test(m) ? 'GPT Codex' : 'GPT'
+  return 'Other'
+}
 const eventTypes = [
   'session',
   'turn',
@@ -1739,6 +2137,28 @@ function cleanEvent(x, clock, last) {
     agentCheck(toolsKnown.includes(x.tool) && Number.isInteger(x.ref) && x.ref > 0 && x.ref <= 12000)
     e.tool = x.tool
     e.ref = x.ref
+    for (const k of ['callGroup', 'endpoint', 'textGroup', 'bytes'])
+      if (x[k] != null) {
+        agentCheck(
+          Number.isInteger(x[k]) && x[k] > 0 && x[k] <= (k === 'bytes' ? 67108864 : 12000),
+          'Bad diagnostic metadata',
+        )
+        e[k] = x[k]
+      }
+    agentCheck((e.textGroup == null) === (e.bytes == null), 'Missing text size')
+    if (x.overlap != null || x.source != null) {
+      agentCheck(
+        e.type === 'tool.end' &&
+          Number.isSafeInteger(x.overlap) &&
+          x.overlap >= 64 &&
+          x.overlap <= e.bytes &&
+          Number.isSafeInteger(x.source) &&
+          x.source > 0,
+        'Bad overlap metadata',
+      )
+      e.overlap = x.overlap
+      e.source = x.source
+    }
   }
   if (x.failed === true) e.failed = true
   if (
@@ -1771,6 +2191,13 @@ function agentReader(provider, clock = 'order') {
   const events = [],
     refs = new Map(),
     done = new Set()
+  const callKey = equalityIndex(),
+    endpointKey = equalityIndex(),
+    textKey = equalityIndex()
+  const encoder = new TextEncoder()
+  const measureOverlap = lineOverlap(encoder)
+  const seenResults = new Set()
+  let model = 'Unknown'
   let serial = 0,
     records = 0,
     terminal = false,
@@ -1781,7 +2208,7 @@ function agentReader(provider, clock = 'order') {
     agentCheck(events.length < 12000, 'Too many projected events')
     events.push(cleanEvent({ ...event, ms }, clock, events.at(-1)?.ms ?? 0))
   }
-  function tool(id, kind, open, failed, ms) {
+  function tool(id, kind, open, failed, ms, args, result, endpoint) {
     agentCheck(typeof id === 'string' && id.length > 0 && id.length <= 512, 'Missing tool ID')
     const key = id
     if (done.has(key)) return
@@ -1791,12 +2218,30 @@ function agentReader(provider, clock = 'order') {
         ref: ++serial,
         tool: toolsMap.get(kind) || (kind?.startsWith?.('mcp__') ? 'MCP' : 'Tool'),
       })
-    send({ type: open ? 'tool.start' : 'tool.end', ...refs.get(key), failed }, ms)
+    const meta = refs.get(key)
+    if (endpoint && meta.tool === 'MCP') meta.endpoint = endpointKey(endpoint)
+    if (args != null && kind && !(meta.tool === 'MCP' && !meta.endpoint))
+      meta.callGroup = callKey(canonical([kind, meta.endpoint ?? null, args]))
+    if (!open) {
+      const text = resultText(result)
+      if (text) {
+        meta.bytes = encoder.encode(text).length
+        meta.textGroup = textKey(text)
+        if (!seenResults.has(meta.textGroup)) {
+          Object.assign(meta, measureOverlap(text, events.length + 1))
+          seenResults.add(meta.textGroup)
+        }
+      }
+    }
+    send({ type: open ? 'tool.start' : 'tool.end', ...meta, failed }, ms)
     if (!open) done.add(key)
   }
   function add(x, ms) {
     agentCheck(++records <= 100000 && x && typeof x.type === 'string', 'Expected one CLI event per line')
     const ty = x.type
+    const hint = family(x.model ?? x.message?.model)
+    if (hint !== 'Unknown' && model === 'Unknown') model = hint
+    else if (hint !== 'Unknown' && hint !== model) model = 'Other'
     if (provider === 'codex') {
       agentCheck(
         !['system', 'assistant', 'user', 'result', 'stream_event'].includes(ty),
@@ -1824,9 +2269,22 @@ function agentReader(provider, clock = 'order') {
             it.status === 'failed' ||
               it.status === 'declined' ||
               (Number.isInteger(it.exit_code) && it.exit_code !== 0) ||
+              it.result?.isError === true ||
+              it.result?.is_error === true ||
               !!it.error,
             ms,
+            it.type === 'dynamic_tool_call'
+              ? typeof it.tool === 'string' && it.arguments != null
+                ? [it.namespace ?? null, it.tool, it.arguments]
+                : null
+              : (it.command ?? it.arguments ?? it.query),
+            it.aggregated_output ?? it.result?.content ?? it.result?.output,
+            it.type === 'mcp_tool_call' && typeof it.server === 'string' && typeof it.tool === 'string'
+              ? canonical([it.server, it.tool])
+              : null,
           )
+        else if (it.type === 'error' && it.severity === 'error' && ty === 'item.completed')
+          send({ type: 'error', failed: true }, ms)
         else if (it.type === 'agent_message' && ty === 'item.completed') send({ type: 'reply' }, ms)
       } else if (ty === 'turn.completed' || ty === 'turn.failed') {
         agentCheck(!terminal, 'Duplicate terminal event')
@@ -1854,9 +2312,10 @@ function agentReader(provider, clock = 'order') {
         if (Array.isArray(blocks))
           for (const b of blocks) {
             if (ty === 'assistant' && b?.type === 'text') reply = true
-            if (ty === 'assistant' && b?.type === 'tool_use') tool(b.id, b.name, true, false, ms)
+            if (ty === 'assistant' && b?.type === 'tool_use')
+              tool(b.id, b.name, true, false, ms, b.input, null, b.name)
             if (ty === 'user' && b?.type === 'tool_result')
-              tool(b.tool_use_id, null, false, b.is_error === true, ms)
+              tool(b.tool_use_id, null, false, b.is_error === true, ms, null, b.content)
           }
         if (reply || x.error) send({ type: 'reply', failed: !!x.error, category: x.error }, ms)
       } else if (ty === 'result') {
@@ -1876,7 +2335,10 @@ function agentReader(provider, clock = 'order') {
       // hook payloads. The result usage is the single accounting boundary.
     }
   }
-  return { add, snapshot: () => ({ format: AGENT_FORMAT, provider, clock, events: events.slice() }) }
+  return {
+    add,
+    snapshot: () => ({ format: AGENT_FORMAT, provider, clock, model, events: events.slice() }),
+  }
 }
 function agentSummary(input) {
   const { provider, clock } = input
@@ -1901,8 +2363,13 @@ function agentSummary(input) {
   for (const x of input.events) {
     const i = events.length
     const e = cleanEvent(x, clock, events.at(-1)?.ms ?? 0)
+    if (e.source != null)
+      agentCheck(
+        events[e.source - 1]?.type === 'tool.end' && events[e.source - 1].textGroup != null,
+        'Unknown overlap source',
+      )
     events.push(e)
-    if (e.type === 'turn') complete = false
+    if (['turn', 'tool.start', 'tool.end', 'cancelled'].includes(e.type)) complete = false
     if (e.failed) failures.push(i)
     if (e.type === 'tool.start') {
       agentCheck(!byRef.has(e.ref), 'Duplicate tool start')
@@ -1918,6 +2385,11 @@ function agentSummary(input) {
         byRef.set(e.ref, orphan)
       } else {
         agentCheck(entry.end === null && entry.tool === e.tool, 'Invalid tool pairing')
+        for (const k of ['callGroup', 'endpoint'])
+          agentCheck(
+            e[k] == null || events[entry.start][k] == null || e[k] === events[entry.start][k],
+            'Inconsistent tool metadata',
+          )
         entry.end = i
         entry.failed = !!e.failed
         if (clock === 'receipt') entry.duration = e.ms - events[entry.start].ms
@@ -1935,7 +2407,13 @@ function agentSummary(input) {
       if (e.reportedMs != null) reportedMs = e.reportedMs
     }
   }
-  const data = { format: AGENT_FORMAT, provider, clock, events }
+  const data = {
+    format: AGENT_FORMAT,
+    provider,
+    clock,
+    model: modelFamilies.includes(input.model) ? input.model : 'Unknown',
+    events,
+  }
   const tokens = turns && !missing && complete ? usage.input + usage.output : null
   if (tokens != null) agentCheck(Number.isSafeInteger(tokens))
   return {
@@ -1992,44 +2470,935 @@ function parseAgent(text, force) {
   return agentSummary(reader.snapshot())
 }
 
-// Metadata-only session viewer. No scheduling edges inferred from CLI order.
-const demoAgent = (provider) => {
-  const codex = provider === 'codex'
-  const pairs = codex
-    ? ['Shell', 'MCP', 'Shell', 'Write', 'Shell']
-    : ['Read', 'Search', 'Read', 'Write', 'Shell']
-  const events = [{ type: 'session', ms: 0 }]
-  if (codex) events.push({ type: 'turn', ms: 120 })
-  const tool = (i, a, b) => {
-    events.push(
-      { type: 'tool.start', tool: pairs[i], ref: i + 1, ms: a },
-      { type: 'tool.end', tool: pairs[i], ref: i + 1, ms: b },
-    )
-  }
-  tool(0, 810, 1390)
-  tool(1, 910, 3270)
-  tool(2, 3610, 4200)
-  events.push({ type: 'reply', ms: 5060 })
-  tool(3, 5590, 6200)
-  tool(4, 6880, 9490)
-  events.push(
-    { type: 'reply', ms: 11020 },
-    {
-      type: 'finish',
-      ms: 11130,
-      ...(codex
-        ? { input: 14400, output: 1710, cached: 10880, reasoning: 312 }
-        : { input: 8750, output: 1380, cached: 4460, created: 1750, reportedMs: 11750 }),
-    },
-  )
-  return agentSummary({
-    format: 'spanwake.agent/1',
-    provider,
-    clock: 'receipt',
-    events: events.sort((a, b) => a.ms - b.ms),
+// Deterministic diagnostics. Only accepts a validated agentSummary.
+const quantile = (sorted, q) => (sorted.length ? sorted[Math.ceil(sorted.length * q) - 1] : null)
+const sumBy = (xs, key) => xs.reduce((n, x) => n + (x[key] ?? 0), 0)
+function callsOf(a) {
+  const ev = a.data.events
+  let turn = 0
+  const turns = ev.map((x) => {
+    if (x.type === 'turn' || x.type === 'finish') turn++
+    return turn
+  })
+  return a.tools.map((x) => {
+    const s = ev[x.start],
+      e = ev[x.end]
+    return {
+      ...x,
+      turn: turns[x.start ?? x.end],
+      event: (x.end ?? x.start) + 1,
+      call: e?.callGroup ?? s?.callGroup,
+      endpoint: e?.endpoint ?? s?.endpoint,
+      result: e?.textGroup,
+      bytes: e?.bytes,
+      overlap: e?.overlap,
+      source: e?.source,
+      failed: !!(x.failed || s?.failed),
+    }
   })
 }
-const sessions = [demoAgent('codex'), demoAgent('claude')]
+// Greedy leftmost primitive repeat, bounded period 1..6. A cycle must be serial,
+// fully paired and in a single turn. Never use tool category alone as identity.
+function cycles(calls) {
+  const out = []
+  function same(a, b) {
+    return a.call != null && a.call === b.call && a.tool === b.tool && a.endpoint === b.endpoint
+  }
+  const ok = (x) => x.start != null && x.end != null && x.call != null
+  for (let i = 0; i < calls.length;) {
+    let used = 0
+    for (let p = 1; p <= 6 && i + 3 * p <= calls.length; p++) {
+      let j = i
+      while (
+        j < calls.length &&
+        ok(calls[j]) &&
+        calls[j].turn === calls[i].turn &&
+        (j === i || calls[j - 1].end < calls[j].start) &&
+        (j < i + p || same(calls[j], calls[j - p]))
+      )
+        j++
+      const times = Math.floor((j - i) / p)
+      if (times < 3) continue
+      used = p * times
+      const xs = calls.slice(i, i + used)
+      const failures = xs.filter((x) => x.failed).length
+      const stable = xs.every(
+        (x, k) => x.result != null && x.result === xs[k % p].result && x.bytes === xs[k % p].bytes,
+      )
+      const changing = xs.some(
+        (x, k) => x.result != null && xs[k % p].result != null && x.result !== xs[k % p].result,
+      )
+      const repeatingFailure =
+        failures > 0 &&
+        xs.every(
+          (x, k) =>
+            x.failed === xs[k % p].failed &&
+            (x.failed ||
+              (x.result != null && x.result === xs[k % p].result && x.bytes === xs[k % p].bytes)),
+        )
+      const outcome = repeatingFailure
+        ? 'failed'
+        : stable && !failures
+          ? 'unchanged'
+          : changing
+            ? 'changing'
+            : 'unverified'
+      out.push({
+        first: xs[0].start + 1,
+        last: xs.at(-1).end + 1,
+        period: p,
+        times,
+        pattern: xs.slice(0, p).map((x) => x.tool),
+        outcome,
+        failures,
+        flagged: ['failed', 'unchanged'].includes(outcome),
+        repeatMs: xs.every((x) => x.duration != null) ? sumBy(xs.slice(p), 'duration') : null,
+      })
+      break
+    }
+    i += used || 1
+  }
+  return out
+}
+function contextStats(calls) {
+  const groups = new Map()
+  let bytes = 0,
+    observed = 0
+  const overlaps = []
+  for (const c of calls.slice().sort((a, b) => a.event - b.event)) {
+    if (c.end == null || !c.result) continue
+    bytes += c.bytes
+    observed++
+    const key = c.result + '-' + c.bytes
+    if (!groups.has(key)) {
+      groups.set(key, { bytes: c.bytes, events: [], first: c.event })
+      if (c.overlap) overlaps.push({ source: c.source, event: c.event, extra: c.overlap })
+    }
+    groups.get(key).events.push(c.event)
+  }
+  const duplicates = [...groups.values()]
+    .filter((g) => g.events.length > 1)
+    .map((g) => ({ ...g, extra: g.bytes * (g.events.length - 1) }))
+    .sort((a, b) => b.extra - a.extra)
+  overlaps.sort((a, b) => b.extra - a.extra)
+  const exact = sumBy(duplicates, 'extra'),
+    partial = sumBy(overlaps, 'extra')
+  const repeated = exact + partial
+  return {
+    observed,
+    bytes,
+    distinct: groups.size,
+    exact,
+    partial,
+    repeated,
+    ratio: bytes ? repeated / bytes : null,
+    duplicates,
+    overlaps,
+  }
+}
+function profileMcp(calls) {
+  const endpoints = new Map()
+  for (const x of calls.filter((z) => z.tool === 'MCP')) {
+    const key = x.endpoint ?? null
+    if (!endpoints.has(key)) endpoints.set(key, [])
+    endpoints.get(key).push(x)
+  }
+  return [...endpoints]
+    .map(([endpoint, xs]) => {
+      const sorted = xs.filter((x) => x.duration != null).sort((a, b) => a.duration - b.duration)
+      const ms = sorted.map((x) => x.duration)
+      return {
+        endpoint,
+        count: xs.length,
+        timed: ms.length,
+        failed: xs.filter((x) => x.failed).length,
+        unpaired: xs.filter((x) => x.start == null || x.end == null).length,
+        p50: quantile(ms, 0.5),
+        p95: quantile(ms, 0.95),
+        totalMs: ms.length ? sumBy(sorted, 'duration') : null,
+        worst: sorted.at(-1)?.event ?? null,
+        firstFailure: xs.find((x) => x.failed)?.event ?? null,
+      }
+    })
+    .sort((a, b) => (b.totalMs ?? 0) - (a.totalMs ?? 0))
+}
+function usageStats(a) {
+  const ends = a.data.events.filter((e) => e.type === 'finish')
+  const valid =
+    a.complete &&
+    ends.length > 0 &&
+    ends.every((e) => e.input != null && e.cached != null && e.cached + (e.created ?? 0) <= e.input)
+  const { input, cached, created, output } = a.usage
+  return {
+    input: input ?? null,
+    output: output ?? null,
+    cached: cached ?? null,
+    created: created ?? null,
+    ratio: valid && input ? cached / input : null,
+    uncached: valid ? input - cached : null,
+  }
+}
+function stats(a) {
+  const calls = callsOf(a),
+    cache = usageStats(a),
+    context = contextStats(calls),
+    mcp = profileMcp(calls),
+    loops = cycles(calls)
+  return {
+    provider: a.data.provider,
+    model: a.data.model,
+    complete: a.complete,
+    turns: a.turns,
+    unpaired: a.unpaired,
+    elapsed: a.elapsed,
+    reportedMs: a.reportedMs,
+    tokens: a.tokens,
+    errors: a.failures.length,
+    tools: calls.length,
+    identified: calls.filter((x) => x.call != null).length,
+    failures: calls.filter((x) => x.failed).length,
+    cache,
+    context,
+    mcp,
+    loops,
+    flagged: loops.filter((x) => x.flagged).length,
+  }
+}
+// Separate traces have unrelated local integer identifiers. Align only tool
+// classes, preserving failures and individual receipt intervals on matched rows.
+function alignCalls(left, right) {
+  const n = left.length,
+    m = right.length
+  const match = (i, j) => left[i].tool === right[j].tool
+  if ((n + 1) * (m + 1) > 2500000) return { limited: true, rows: [] }
+  const d = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1))
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      d[i][j] = match(i, j) ? 1 + d[i + 1][j + 1] : Math.max(d[i + 1][j], d[i][j + 1])
+  let i = 0,
+    j = 0
+  const rows = []
+  function compact(x) {
+    return x ? { event: (x.end ?? x.start) + 1, failed: !!x.failed, ms: x.duration ?? null } : null
+  }
+  while (i < n || j < m) {
+    let a, b
+    if (i < n && j < m && match(i, j)) {
+      a = left[i++]
+      b = right[j++]
+    } else if (i < n && (j === m || d[i + 1][j] >= d[i][j + 1])) a = left[i++]
+    else b = right[j++]
+    rows.push({
+      tool: (a ?? b).tool,
+      left: compact(a),
+      right: compact(b),
+      op: !a ? 'added' : !b ? 'removed' : !!a.failed !== !!b.failed ? 'status' : 'matched',
+    })
+  }
+  return { limited: false, rows, added: m - d[0][0], removed: n - d[0][0], matched: d[0][0] }
+}
+function compareAgents(base, run, percent = 20) {
+  if (!Number.isFinite(percent) || percent < 0 || percent > 1000)
+    throw Error('Expected a percent between 0 and 1000')
+  const a = stats(base),
+    b = stats(run)
+  const clock =
+    a.reportedMs != null && b.reportedMs != null
+      ? 'reportedMs'
+      : a.elapsed != null && b.elapsed != null
+        ? 'elapsed'
+        : null
+  const valid = a.complete && b.complete && !a.unpaired && !b.unpaired
+  const rows = []
+  function metric(key, left, right, floor = 0) {
+    const ready = valid && left != null && right != null
+    const delta = ready ? right - left : null
+    const fraction = ready && left ? delta / left : null
+    const regression =
+      ready &&
+      delta > 0 &&
+      delta >= floor &&
+      (key === 'errors' || key === 'loops' || delta * 100 >= left * percent)
+    rows.push({ key, left: left ?? null, right: right ?? null, delta, fraction, regression })
+  }
+  metric('time', clock ? a[clock] : null, clock ? b[clock] : null, 100)
+  metric('tokens', a.tokens, b.tokens, 100)
+  metric('tools', a.tools, b.tools, 1)
+  metric('errors', a.errors, b.errors)
+  metric(
+    'loops',
+    a.identified === a.tools ? a.flagged : null,
+    b.identified === b.tools ? b.flagged : null,
+  )
+  metric(
+    'repeatBytes',
+    a.context.observed ? a.context.repeated : null,
+    b.context.observed ? b.context.repeated : null,
+    1024,
+  )
+  return {
+    baseline: a,
+    candidate: b,
+    valid,
+    clock,
+    percent,
+    rows,
+    regressions: rows.filter((x) => x.regression).map((x) => x.key),
+    diff: alignCalls(base.tools, run.tools),
+  }
+}
+function modelTable(runs) {
+  const groups = new Map()
+  for (const a of runs) {
+    const key = a.data.provider + ' / ' + a.data.model
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(a)
+  }
+  return [...groups].map(([name, xs]) => {
+    const valid = xs.filter(
+      (x) => x.complete && !x.unpaired && !x.data.events.some((e) => e.type === 'finish' && e.failed),
+    )
+    const metric = (key) => {
+      const ns = valid
+        .map((x) => x[key])
+        .filter((x) => x != null)
+        .sort((a, b) => a - b)
+      const mid = Math.floor(ns.length / 2)
+      return { n: ns.length, median: ns.length ? (ns[mid] + ns[ns.length - 1 - mid]) / 2 : null }
+    }
+    return {
+      name,
+      count: xs.length,
+      completed: valid.length,
+      flagged: xs.filter((x) => x.failures.length).length,
+      tokens: metric('tokens'),
+      observed: metric('elapsed'),
+      reported: metric('reportedMs'),
+    }
+  })
+}
+function diagnose(a, base = null, percent = 20) {
+  const r = stats(a)
+  const recommendations = []
+  const advise = (code, event, level, metrics) => {
+    const item = { code, event, level, metrics }
+    const [title, detail] = advice(item)
+    recommendations.push({ ...item, title, detail })
+  }
+  const ev = a.data.events
+  if (!a.complete || a.unpaired) advise('incomplete', ev.length, 'check', [a.unpaired])
+  const auth = ev.findIndex((x) => x.category === 'authentication_failed')
+  if (auth >= 0) advise('auth', auth + 1, 'high', [])
+  for (const x of r.loops.filter((x) => x.flagged).slice(0, 8))
+    advise(x.outcome === 'failed' ? 'retry' : 'loop', x.first, 'high', [x.times, x.period, x.last])
+  if (r.context.exact >= 1024) {
+    const g = r.context.duplicates[0]
+    advise('context', g.events[1], 'medium', [r.context.exact, g.events.length, g.extra])
+  }
+  if (r.context.partial >= 1024) {
+    const x = r.context.overlaps[0]
+    advise('overlap', x.event, 'medium', [r.context.partial, x.extra, x.source])
+  }
+  for (const m of r.mcp.slice(0, 12)) {
+    if (m.failed) advise('mcpFail', m.firstFailure, 'high', [m.failed, m.count])
+    if (m.p95 >= 1000 && m.timed >= 3) advise('mcpSlow', m.worst, 'medium', [Math.round(m.p95), m.timed])
+  }
+  if (r.cache.ratio != null && r.cache.ratio < 0.25 && r.cache.input >= 4096)
+    advise('cache', ev.findLastIndex((x) => x.type === 'finish') + 1, 'check', [
+      r.cache.input,
+      r.cache.cached,
+    ])
+  if (r.errors && !recommendations.some((x) => x.level === 'high'))
+    advise('errors', a.failures[0] + 1, 'high', [r.errors])
+  if (r.tools && (r.identified < r.tools || !r.context.observed))
+    advise('coverage', null, 'check', [r.identified, r.context.observed, r.tools])
+  const comparison = base ? compareAgents(base, a, percent) : null
+  if (comparison?.regressions.length)
+    advise('regression', null, 'medium', [comparison.regressions.join(', ')])
+  const level = { high: 0, medium: 1, check: 2 }
+  recommendations.sort((x, y) => level[x.level] - level[y.level])
+  return { format: 'spanwake.diagnosis/1', ...r, recommendations, comparison }
+}
+function advice(x, zh = false) {
+  const [a, b, c] = x.metrics
+  const labels = {
+    time: '耗时',
+    tokens: '词元',
+    tools: '工具调用',
+    errors: '错误标记',
+    loops: '循环',
+    repeatBytes: '重复字节',
+  }
+  const copy = {
+    incomplete: [
+      'Incomplete capture',
+      'Re-capture through the terminal event. ' + a + ' tools are missing a boundary.',
+      '采集不完整',
+      '重新采集到终止事件。缺失调用边界的工具数为 ' + a + '。',
+    ],
+    auth: [
+      'Check sign-in first',
+      'Verify CLI credentials before retrying this task.',
+      '先检查认证',
+      '客户端返回认证错误。先确认登录有效，再重试任务。',
+    ],
+    retry: [
+      'Bound repeated failures',
+      a +
+        ' cycles with recurring failures across ' +
+        b +
+        ' call(s), per cycle, ending at #' +
+        c +
+        '. Stop after two identical failures and inspect the error locally.',
+      '限制失败重试',
+      '每轮 ' +
+        b +
+        ' 次调用，连续失败 ' +
+        a +
+        ' 轮，结束于 #' +
+        c +
+        '。建议连续两轮相同失败后暂停，检查本地错误。',
+    ],
+    loop: [
+      'Check for a stalled loop',
+      a +
+        ' cycles × ' +
+        b +
+        ' call(s) through #' +
+        c +
+        ' returned the same text. Check for polling. For pure reads, reuse results until inputs change.',
+      '检查停滞循环',
+      '每轮 ' +
+        b +
+        ' 次调用，连续 ' +
+        a +
+        ' 轮返回相同文本，结束于 #' +
+        c +
+        '。先排除正常轮询。纯读取可复用结果，输入变化时失效。',
+    ],
+    overlap: [
+      'Narrow the read range',
+      a +
+        ' matching line bytes across distinct outputs. This result repeats ' +
+        b +
+        ' bytes, including lines from #' +
+        c +
+        '. Try a diff or a smaller page.',
+      '缩小读取范围',
+      '不同结果中存在 ' +
+        a +
+        ' 字节重复行。本次返回重复 ' +
+        b +
+        ' 字节，其中有来自 #' +
+        c +
+        ' 的内容。可尝试增量读取或缩小分页。',
+    ],
+    context: [
+      'Return only changed data',
+      a +
+        ' repeated bytes. The largest group occurs ' +
+        b +
+        ' times and repeats ' +
+        c +
+        ' bytes. Try a smaller range or a reference, then check output quality.',
+      '只返回变化的内容',
+      '重复文本共 ' +
+        a +
+        ' 字节。最大组出现 ' +
+        b +
+        ' 次，多返回 ' +
+        c +
+        ' 字节。尝试只读变化范围或传引用，复测输出质量。',
+    ],
+    cache: [
+      'Test a stable prefix',
+      b +
+        ' of ' +
+        a +
+        ' input tokens were cache reads. If supported, move stable instructions before volatile data and compare a warm run.',
+      '验证稳定前缀',
+      '输入 ' +
+        a +
+        ' 个词元，其中仅 ' +
+        b +
+        ' 个从缓存读取。若服务支持，把固定指令放在动态数据前，用预热后的同任务复测。',
+    ],
+    mcpFail: [
+      'Inspect the MCP failure',
+      a + ' of ' + b + ' calls failed. Verify availability and arguments before retrying.',
+      '排查 MCP 错误',
+      b + ' 次调用中有 ' + a + ' 次失败。先核对服务状态和传参，再决定是否重试。',
+    ],
+    mcpSlow: [
+      'Profile the slow MCP endpoint',
+      'Observed p95 ' +
+        a +
+        ' ms across ' +
+        b +
+        ' timed calls. Check server timing, then try batching independent reads.',
+      '分析较慢的 MCP 工具',
+      b + ' 次配对观测的 P95 为 ' + a + ' ms。对照服务端时长，尝试批量处理独立读取。',
+    ],
+    errors: [
+      'Inspect flagged events',
+      a + ' error markers. Check the first one in the source CLI before optimizing.',
+      '检查错误事件',
+      '存在 ' + a + ' 个错误标记。先在原客户端排查第一处，再进行优化。',
+    ],
+    coverage: [
+      'Collect richer evidence',
+      a +
+        ' comparable requests and ' +
+        b +
+        ' text results in ' +
+        c +
+        ' calls. Re-import a supported raw stream locally.',
+      '补充诊断数据',
+      c + ' 次调用中有 ' + a + ' 次可比请求、' + b + ' 份文本结果。可在本机重新导入原始事件流。',
+    ],
+    regression: [
+      'Recheck the same workload',
+      'Threshold crossed for ' +
+        a +
+        '. Repeat matched runs and check response quality before changing models.',
+      '复测同一任务',
+      '超出阈值的指标为 ' +
+        (x.code === 'regression'
+          ? a
+              .split(', ')
+              .map((k) => labels[k])
+              .join('、')
+          : '') +
+        '。使用相同任务多次复测，并检查回答质量后再决定是否切换模型。',
+    ],
+  }[x.code]
+  return copy.slice(zh ? 2 : 0, zh ? 4 : 2)
+}
+function markdown(r, zh = false) {
+  const out = [
+    '# Spanwake · ' + (zh ? '智能体诊断' : 'Agent diagnostics'),
+    '',
+    ...(r.simulation ? [zh ? '模拟数据' : 'Simulated data', ''] : []),
+    r.provider +
+      ' / ' +
+      r.model +
+      ' · ' +
+      r.tools +
+      (zh ? ' 次调用 · ' : ' tools · ') +
+      (r.tokens ?? '—') +
+      ' tokens · ' +
+      r.errors +
+      (zh ? ' 个错误标记' : ' error flags'),
+    '',
+    (zh ? '可比较调用' : 'Comparable calls') +
+      ' ' +
+      r.identified +
+      '/' +
+      r.tools +
+      ' · ' +
+      r.flagged +
+      (zh ? ' 组可疑循环' : ' loop candidates'),
+    (zh ? '重复工具文本' : 'Repeated tool text') +
+      ' ' +
+      r.context.repeated +
+      ' / ' +
+      r.context.bytes +
+      ' B · cache ' +
+      (r.cache.ratio == null ? '—' : (100 * r.cache.ratio).toFixed(1) + '%'),
+    '',
+    (zh ? '完整副本 ' : 'Full duplicates ') +
+      r.context.exact +
+      ' B · ' +
+      (zh ? '局部重复行 ' : 'Matching lines ') +
+      r.context.partial +
+      ' B',
+    '',
+    zh ? '## 建议与证据' : '## Suggested experiments',
+    '',
+  ]
+  for (const x of r.recommendations) {
+    const [title, body] = advice(x, zh)
+    out.push('- **' + title + '** ' + (x.event ? '[#' + x.event + '] ' : '') + body)
+  }
+  if (!r.recommendations.length)
+    out.push(zh ? '当前证据没有触发规则。' : 'No rule fired on available evidence.')
+  if (r.loops.length) {
+    out.push(
+      '',
+      zh ? '## 调用循环' : '## Repeated sequences',
+      '',
+      zh
+        ? '| 事件 | 序列 | 次数 | 状态 | 首轮后耗时 (ms) |'
+        : '| Events | Pattern | Cycles | Outcome | After first (ms) |',
+      '|---|---|---|---|---|',
+    )
+    for (const l of r.loops)
+      out.push(
+        '| ' +
+          [
+            '#' + l.first + '–#' + l.last,
+            l.pattern.join(' → '),
+            l.times,
+            l.outcome,
+            l.repeatMs ?? '—',
+          ].join(' | ') +
+          ' |',
+      )
+  }
+  if (r.mcp.length)
+    out.push(
+      '',
+      '## MCP',
+      '',
+      zh
+        ? '| ID | 调用 | 失败 | 已计时 | P50 ms | P95 ms |'
+        : '| ID | calls | failed | timed | p50 ms | p95 ms |',
+      '|---|---|---|---|---|---|',
+    )
+  for (const m of r.mcp)
+    out.push(
+      '| ' +
+        [m.endpoint ?? '?', m.count, m.failed, m.timed, m.p50 ?? '—', m.p95 ?? '—'].join(' | ') +
+        ' |',
+    )
+  if (r.comparison) {
+    const c = r.comparison
+    out.push(
+      '',
+      '## ' + (zh ? '对比' : 'Comparison') + ' · ' + c.percent + '%',
+      '',
+      c.baseline.provider +
+        ' / ' +
+        c.baseline.model +
+        ' → ' +
+        r.provider +
+        ' / ' +
+        r.model +
+        ' · ' +
+        (c.clock ?? 'no common clock') +
+        ' · ' +
+        (c.valid ? 'complete' : 'incomplete'),
+      '',
+      zh ? '| 指标 | 基线 | 当前 | Δ | 标记 |' : '| Metric | baseline | current | Δ | flag |',
+      '|---|---|---|---|---|',
+    )
+    for (const m of c.rows)
+      out.push(
+        '| ' +
+          [m.key, m.left ?? '—', m.right ?? '—', m.delta ?? '—', m.regression ? '↑' : ''].join(' | ') +
+          ' |',
+      )
+    out.push(
+      '',
+      c.diff.limited
+        ? 'Sequence diff exceeds limit'
+        : c.diff.added + ' added · ' + c.diff.removed + ' removed · ' + c.diff.matched + ' matched',
+    )
+  }
+  out.push(
+    '',
+    zh
+      ? '重复字节衡量工具输出重合，无法直接换算成浪费的词元或费用。时间为事件到达间隔。'
+      : 'Repeated bytes measure overlapping tool results. Actual token waste and cost are unknown. Tool timing measures receipt intervals.',
+  )
+  return out.join('\n') + '\n'
+}
+
+let diagBaseline = 1,
+  diagThreshold = 20,
+  diagTab = 'findings',
+  diffPage = 0
+const diagLabels = new Map()
+const diagRun = (i) =>
+  diagLabels.has(i)
+    ? { ...sessions[i], data: { ...sessions[i].data, model: diagLabels.get(i) } }
+    : sessions[i]
+const diagTime = (n) => (n == null ? '—' : dur(n))
+const diagPercent = (n) => (n == null ? '—' : pct(n))
+const diagBytes = (n) => (n >= 1024 ? +(n / 1024).toFixed(2) + ' KiB' : n + ' B')
+function diagPick(id, label, items, current) {
+  return `<label>${label}<select id="${id}">${items.map(([value, text]) => `<option value="${esc(value)}" ${value === current ? 'selected' : ''}>${esc(text)}</option>`).join('')}</select></label>`
+}
+const diagPanel = (k, title, body, side = '') =>
+  `<section class="panel dx"><div class="split"><h2>${icon(k)}${title}</h2>${side}</div>${body}</section>`
+const diagJump = (e, i = sessionIndex) =>
+  e ? button('jump-' + i + '-' + e, '#' + e + ' ↗', 'dxLink', t('Inspect event ', '查看事件 ') + e) : ''
+const diagTable = (headers, rows) =>
+  `<div class="dxTable"><table><thead><tr>${headers.map((s) => `<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+function diagCycles(r) {
+  const status = {
+    failed: t('Recurring failure', '连续失败'),
+    unchanged: t('Same output', '输出相同'),
+    changing: t('Output changed', '输出变化'),
+    unverified: t('Unconfirmed', '证据不足'),
+  }
+  const items = r.loops
+    .slice(0, 10)
+    .map(
+      (x) => `<div class="dxCycle">
+    <div class="split"><strong class="${x.flagged ? 'dxAmber' : ''}">${x.times} × ${status[x.outcome]}</strong><span class="mono">${diagJump(x.first)} → ${diagJump(x.last)}</span></div>
+    <div class="dxRail">${Array.from({ length: Math.min(x.times, 3) }, (_, i) => `<div><small>0${i + 1}</small>${x.pattern.map((tool) => `<span>${icon(tool === 'MCP' ? 'graph' : 'tool')}${tool}</span>`).join(' → ')}</div>`).join('')}${x.times > 3 ? ' +' + (x.times - 3) : ''}</div>
+    <p>${t('After the first cycle', '首轮之后')} · ${(x.times - 1) * x.period} ${t('calls', '次调用')} · ${diagTime(x.repeatMs)} ${t('observed', '观测耗时')}</p></div>`,
+    )
+    .join('')
+  return diagPanel(
+    'replay',
+    t('Loop detector', '循环检测'),
+    items +
+      `<p>${r.loops.length > 10 ? t('First 10 shown. ', '仅显示前 10 组。 ') : !items ? t('No qualifying sequence found. ', '未检测到符合条件的序列。 ') : ''}${r.identified}/${r.tools} ${t('requests comparable. Checks 3+ consecutive cycles within a turn.', '次请求可比较。检查单轮内连续重复至少三次的调用序列。')}</p>`,
+    `<span class="badge">${r.flagged} ${t('flagged', '组需检查')}</span>`,
+  )
+}
+function diagContext(r) {
+  const c = r.context,
+    k = r.cache
+  const meter = (ratio, cls) =>
+    ratio == null
+      ? ''
+      : `<div class="dxTrack"><i class="${cls}" style="width:${place(ratio)}"></i></div>`
+  const dup = diagPanel(
+    'layers',
+    t('Repeated output', '重复输出'),
+    `<div class="split"><strong>${c.bytes ? diagBytes(c.repeated) : '—'}</strong><span class="dxAmber">${diagPercent(c.ratio)}</span></div>${meter(c.ratio, 'dxDup')}
+ <p>${c.observed}/${r.tools} ${t('calls with text', '次有文本返回')} · ${diagBytes(c.bytes)} UTF-8</p>
+ ${c.duplicates
+   .slice(0, 3)
+   .map(
+     (g) =>
+       `<div class="split dxItem"><span>${diagJump(g.first)} × ${g.events.length}</span><span class="mono">+${diagBytes(g.extra)}</span></div>`,
+   )
+   .join('')}
+ ${c.overlaps
+   .slice(0, 2)
+   .map(
+     (g) =>
+       `<div class="split dxItem"><span>${diagJump(g.source)} → ${diagJump(g.event)}</span><span class="mono">+${diagBytes(g.extra)}</span></div>`,
+   )
+   .join('')}
+ <p>${t('Exact copies', '完整副本')} ${diagBytes(c.exact)} · ${t('Matching lines', '重复行')} ${diagBytes(c.partial)}<br>${t('Token cost is unknown.', '无法据此推算费用。')}</p>`,
+  )
+  const cache = diagPanel(
+    'peak',
+    t('Cache reads', '缓存读取'),
+    `<div class="split"><strong>${showCount(k.cached)}</strong><span class="dxMint">${diagPercent(k.ratio)}</span></div>${meter(k.ratio, '')}
+ <p>${t('Share of reported input tokens', '占已报告输入词元比例')}</p>
+ ${[
+   [t('Input', '输入'), k.input],
+   [t('Writes', '缓存写入'), k.created],
+   [t('Non-read input', '未从缓存读取'), k.uncached],
+ ]
+   .map(
+     ([label, n]) =>
+       `<div class="split dxItem"><span>${label}</span><span class="mono">${showCount(n)}</span></div>`,
+   )
+   .join('')}`,
+  )
+  return '<div class="dxPair">' + dup + cache + '</div>'
+}
+function diagFindings(r) {
+  const notes =
+    r.recommendations
+      .map((x) => {
+        const [title, body] = advice(x, zh)
+        return `<article class="dxAdvice ${x.level}"><div class="split"><b>${esc(title)}</b>${x.event ? diagJump(x.event) : x.code === 'regression' ? button('dx-diff', t('Compare', '对照') + ' →', 'dxLink') : ''}</div><p>${esc(body)}</p></article>`
+      })
+      .join('') || `<p>${t('No rule fired on available evidence.', '当前证据没有触发建议。')}</p>`
+  const mcp = r.mcp.length
+    ? diagTable(
+        [
+          t('Tool', '工具'),
+          t('Timed / total', '计时 / 总数'),
+          t('Failed', '失败'),
+          'P50',
+          'P95',
+          t('Slowest', '最慢'),
+        ],
+        r.mcp.map((m) => [
+          m.endpoint ? 'MCP ' + m.endpoint : '?',
+          m.timed + ' / ' + m.count,
+          m.failed,
+          diagTime(m.p50),
+          diagTime(m.p95),
+          diagJump(m.worst) || '—',
+        ]),
+      )
+    : ''
+  return `<div class="dxGrid"><div class="dxStack">${diagCycles(r)}${diagContext(r)}${diagPanel('graph', t('MCP profiler', 'MCP 性能剖析'), mcp + '<p>' + (mcp ? t('Local tool IDs. Times measure event arrival intervals.', '编号只在当前记录内有效。耗时为事件到达间隔。') : t('No MCP tools observed.', '未观察到 MCP 调用。')) + '</p>')}</div>
+ ${diagPanel('impact', t('Optimization suggestions', '自动优化建议'), notes, `<span class="badge">${r.recommendations.length}</span>`)}</div>`
+}
+
+function diagDiff(c, peers) {
+  if (!c)
+    return diagPanel(
+      'compare',
+      t('Session diff', '会话对比'),
+      `<p>${t('Import another agent run to set a baseline. Simulations stay separate.', '再导入一份智能体记录作为基线。模拟记录单独分组。')}</p>${button('import', icon('upload') + t('Import trace', '导入轨迹'), 'primary')}`,
+    )
+  const names = {
+    time: t('Time (ms)', '耗时 (ms)'),
+    tokens: t('Tokens', '词元'),
+    tools: t('Calls', '调用数'),
+    errors: t('Errors', '错误标记'),
+    loops: t('Loops', '循环数'),
+    repeatBytes: t('Repeat (B)', '重复字节'),
+  }
+  const delta = (m) =>
+    m.delta == null
+      ? '—'
+      : `<span class="${m.regression ? 'dxAmber' : m.delta < 0 ? 'dxMint' : ''}">${m.delta > 0 ? '+' : ''}${fmt(m.delta)} ${m.fraction == null ? '' : '(' + pct(m.fraction) + ')'} ${m.regression ? '↑' : ''}</span>`
+  const cols = [t('Baseline', '基线'), t('Current', '当前')]
+  const left = diagPanel(
+    'chart',
+    t('Performance regression', '性能回归'),
+    diagTable(
+      [t('Metric', '指标'), ...cols, 'Δ'],
+      c.rows.map((m) => [names[m.key], showCount(m.left), showCount(m.right), delta(m)]),
+    ) +
+      `<p>${c.valid ? (c.clock === 'reportedMs' ? t('Provider time', '客户端报告耗时') : c.clock ? t('Receipt clock', '接收时钟') : t('No common clock', '缺少同类时钟')) : t('Incomplete runs. No verdict.', '记录不完整，暂停判断。')} · ${t('An increase in errors or loops always flags. Other increases must reach the threshold and at least 100 ms, 100 tokens, 1 call or 1 KiB.', '新增错误或循环直接标记。其余增幅需达到阈值，且至少增加 100 毫秒、100 词元、1 次调用或 1 KiB。')}</p>`,
+    `<span class="badge">${c.regressions.length} ↑</span>`,
+  )
+  const d = c.diff
+  const cell = (x, i) => (x ? diagJump(x.event, i) + ' ' + diagTime(x.ms) + (x.failed ? ' ×' : '') : '—')
+  const ops = { added: '+ ', removed: '− ', matched: '', status: '↕ ' }
+  const pages = Math.ceil(d.rows.length / 24)
+  const right = diagPanel(
+    'compare',
+    t('Tool sequence', '调用序列'),
+    d.limited
+      ? `<p>${t('Alignment exceeds the size limit. Summary still available.', '序列过长，已保留汇总对比。')}</p>`
+      : diagTable(
+          [t('Class', '类型'), ...cols],
+          d.rows
+            .slice(diffPage * 24, diffPage * 24 + 24)
+            .map((x) => [ops[x.op] + x.tool, cell(x.left, diagBaseline), cell(x.right, sessionIndex)]),
+        ) +
+          `<div class="split"><p>+${d.added} / −${d.removed} · ${t('Aligned by tool class. ↕ status changed.', '按工具类型对齐。↕ 表示状态变化。')}</p>${pages > 1 ? `<div>${diffPage ? button('dxPrev', '←') : ''}${diffPage + 1}/${pages}${diffPage + 1 < pages ? button('dxNext', '→') : ''}</div>` : ''}</div>`,
+  )
+  return `<div class="dxBar">${diagPick('dxBase', cols[0], peers, diagBaseline)}${button('dxSwap', '⇄ ' + t('Swap', '交换'), 'outline')}${diagPick(
+    'dxLimit',
+    t('Threshold', '回归阈值'),
+    [0, 5, 10, 20, 30, 50, 100].map((n) => [n, n + '%']),
+    diagThreshold,
+  )}</div><div class="dxPair">${left}${right}</div>`
+}
+function diagModels(ids) {
+  const groups = modelTable(ids.map(diagRun))
+  const metric = (v, f) => (v.n ? f(v.median) + ' · n=' + v.n : '—')
+  return diagPanel(
+    'model',
+    t('Model comparison', '模型对比'),
+    diagTable(
+      [
+        t('Group', '分组'),
+        t('Eligible / total', '有效 / 总计'),
+        t('Runs with errors', '有错误记录'),
+        t('Tokens', '词元'),
+        t('Receipt time', '接收耗时'),
+        t('Reported time', '报告耗时'),
+      ],
+      groups.map((g) => [
+        esc(g.name),
+        g.completed + ' / ' + g.count,
+        g.flagged,
+        metric(g.tokens, fmt),
+        metric(g.observed, dur),
+        metric(g.reported, dur),
+      ]),
+    ) +
+      `<p>${t('Medians of complete, paired sessions without a failed finish. Compare repeated runs of the same task and check quality separately. Assign a local label above if the model is unknown.', '中位数仅统计完整、配对且无终止错误的会话。请使用相同任务重复运行，另行评估输出质量。模型未知时可在上方手动分组。')}</p>`,
+  )
+}
+function diagnosticView() {
+  const all = sessions.map((_, i) => [i, agentName(i)])
+  const simulated = sessionIndex < 2
+  const ids = all.map((x) => x[0]).filter((i) => (simulated ? i < 2 : i >= 2))
+  const peers = ids.filter((i) => i !== sessionIndex).map((i) => all[i])
+  if (!peers.some(([i]) => i === diagBaseline)) diagBaseline = peers[0]?.[0] ?? -1
+  const r = diagReport()
+  if (diffPage * 24 >= (r.comparison?.diff.rows.length ?? 0)) diffPage = 0
+  const tabs = [
+    ['findings', t('Findings', '诊断结果')],
+    ['diff', t('Session diff', '会话对比')],
+    ['models', t('Models', '模型对比')],
+  ]
+  app.innerHTML = `<div class="diagnosis"><div class="heading"><div><div class="title"><h1>${t('Agent diagnostics', '智能体诊断')}</h1><span class="badge">${sessionIndex < 2 ? t('Simulation', '模拟数据') : t('Local', '本地记录')}</span></div>
+ <div class="subtitle">${t('Inspect a finding to replay the evidence.', '点击事件编号，回放触发建议的调用。')} ${t('A dash means missing data.', '横线代表缺少数据。')}</div></div>
+ <div class="stats">${stat('tool', t('Calls', '工具调用'), r.tools)}${stat('model', t('Tokens', '词元'), showCount(r.tokens))}${stat('time', t('Observed', '观测耗时'), diagTime(r.elapsed))}${stat('impact', t('Suggestions', '建议'), r.recommendations.length)}</div></div>
+ <div class="dxBar">${diagPick('dxRun', t('Session', '会话'), all, sessionIndex)}${diagPick('dxModel', t('Group', '分组'), [['', t('Auto', '自动') + ' · ' + currentAgent().data.model], ...['Model A', 'Model B', 'Model C'].map((v) => [v, v])], diagLabels.get(sessionIndex) ?? '')}<div class="row">${button('dxJson', icon('download') + 'JSON', 'outline')}${button('export', icon('download') + 'Markdown', 'primary')}</div></div>
+ <div class="dxTabs">${tabs.map(([k, label]) => button('dx-' + k, label, diagTab === k ? 'selected' : '')).join('')}</div>
+ ${diagTab === 'findings' ? diagFindings(r) : diagTab === 'diff' ? diagDiff(r.comparison, peers) : diagModels(ids)}
+ </div>`
+}
+function diagReport() {
+  const report = diagnose(
+    diagRun(sessionIndex),
+    diagBaseline >= 0 ? diagRun(diagBaseline) : null,
+    diagThreshold,
+  )
+  if (sessionIndex < 2) report.simulation = true
+  if (zh)
+    for (const item of report.recommendations) {
+      const [title, detail] = advice(item, true)
+      Object.assign(item, { title, detail })
+    }
+  return report
+}
+function diagnosticInput(el) {
+  const v = +el.value
+  if (el.id === 'dxRun') {
+    sessionIndex = v
+    eventIndex = currentAgent().data.events.length - 1
+  } else if (el.id === 'dxBase') diagBaseline = v
+  else if (el.id === 'dxModel') {
+    if (el.value) diagLabels.set(sessionIndex, el.value)
+    else diagLabels.delete(sessionIndex)
+  } else if (el.id === 'dxLimit') diagThreshold = v
+  else return
+  diffPage = 0
+  render()
+}
+function diagnosticClick(key) {
+  if (key === 'export' || key === 'dxJson') {
+    const r = diagReport(),
+      md = key === 'export',
+      a = document.createElement('a')
+    a.href = URL.createObjectURL(
+      new Blob([md ? markdown(r, zh) : JSON.stringify(r, null, 2)], {
+        type: md ? 'text/markdown' : 'application/json',
+      }),
+    )
+    a.download = 'spanwake-diagnosis.' + (md ? 'md' : 'json')
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000)
+    return true
+  }
+  if (key.startsWith('jump-')) {
+    const [, idx, event] = key.split('-')
+    sessionIndex = +idx
+    eventIndex = +event - 1
+    view = 'agents'
+    render()
+    $('#events .marked').scrollIntoView({ block: 'nearest' })
+    return true
+  }
+  if (key === 'dxNext') diffPage++
+  else if (key === 'dxPrev') diffPage--
+  else if (key === 'dxSwap') {
+    const swap = sessionIndex
+    sessionIndex = diagBaseline
+    diagBaseline = swap
+    eventIndex = currentAgent().data.events.length - 1
+    diffPage = 0
+  } else if (key.startsWith('dx-')) {
+    diagTab = key.slice(3)
+    diffPage = 0
+  } else return false
+  render()
+  return true
+}
+
+// Metadata-only session viewer. No scheduling edges inferred from CLI order.
+const sessions = agentCases.map(agentSummary)
 let sessionIndex = 0,
   eventIndex = 0,
   agentTimer = null,
@@ -2182,6 +3551,7 @@ function agentView() {
     '</span>' +
     length +
     t(' events', ' 个事件') +
+    button('diagnose', icon('impact') + t('Diagnose', '诊断'), 'chip on') +
     ' · ' +
     (clock ? t('Receipt clock', '接收时间') : t('Order only', '只有事件顺序')) +
     '</div></div><div class="stats">' +
@@ -2374,10 +3744,20 @@ function addAgent(report, live = false) {
     sessions.push(report)
     if (live) liveSlot = sessions.length - 1
   }
-  if (live && view !== 'agents') return
+  if (live && view !== 'agents') {
+    if (view === 'diagnose' && sessionIndex === liveSlot) render()
+    return
+  }
+  if (!live) {
+    diffPage = 0
+    diagTab = 'findings'
+  }
+  const stay = view === 'diagnose'
+  const past = sessionIndex
   sessionIndex = live ? liveSlot : sessions.length - 1
+  if (!live && past >= 2) diagBaseline = past
   eventIndex = report.data.events.length - 1
-  view = 'agents'
+  view = stay ? 'diagnose' : 'agents'
   render()
 }
 function agentClick(key) {
@@ -2404,6 +3784,7 @@ function agentClick(key) {
     dlg.showModal()
   } else if (/^demo\d+$/.test(key)) {
     dlg.close()
+    diffPage = 0
     sessionIndex = +key.slice(4)
     eventIndex = currentAgent().data.events.length - 1
     render()
@@ -2451,6 +3832,7 @@ function bootAgent() {
     }
   } else if (boot) addAgent(agentSummary(boot))
   else if (location.hash === '#agents') view = 'agents'
+  else if (location.hash === '#diagnose') view = 'diagnose'
 }
 
 const $ = (s) => document.querySelector(s),
@@ -2585,14 +3967,15 @@ function render() {
     '<div>' +
     brand +
     '<nav>' +
-    ['replay', 'agents', 'impact', 'compare', 'guide']
+    ['replay', 'agents', 'diagnose', 'impact', 'compare', 'guide']
       .map((k, i) =>
         button(
           k,
-          icon(k === 'agents' ? 'agent' : k) +
+          icon(k === 'diagnose' ? 'inspect' : k === 'agents' ? 'agent' : k) +
             [
               t('Replay', '回放'),
               t('Agents', '智能体'),
+              t('Diagnose', '诊断'),
               t('Optimize', '优化'),
               t('Compare', '对比'),
               t('Guide', '指南'),
@@ -2606,10 +3989,21 @@ function render() {
     t('Local only', '仅在本地') +
     '</span>' +
     button('lang', zh ? 'EN' : '中', 'sq', '中 / EN') +
-    button('export', icon('download'), 'sq', t('Export anonymized timing', '导出匿名时序')) +
+    button(
+      'export',
+      icon('download'),
+      'sq',
+      view === 'diagnose'
+        ? t('Export report', '导出报告')
+        : t('Export anonymized timing', '导出匿名时序'),
+    ) +
     button('import', icon('upload') + t('Import trace', '导入轨迹'), 'primary') +
     '</div></div>'
   document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  if (view === 'diagnose') {
+    diagnosticView()
+    return
+  }
   if (view === 'agents') {
     if (boot?.live && liveSlot < 0) {
       app.innerHTML =
@@ -3502,11 +4896,20 @@ function guide() {
     '</p><p>' +
     button('agents', icon('agent') + t('Open Agents', '打开智能体'), 'primary') +
     '</p><h2>' +
-    t('05  ·  Limits & privacy', '05  ·  限制与隐私') +
+    t('05  ·  Diagnostics', '05  ·  会话诊断') +
     '</h2><p>' +
     t(
-      'No trace upload. Reload to clear imported runs. Export replaces names and IDs, keeping timing, shape, type, counts and error flags. Inspect before sharing. Predictions assume fixed waits, no resource contention changes and no retries added or removed. A zero-slack span is critical but may tie with another branch.',
-      '轨迹在本机处理，刷新即可清空。导出替换名称和标识，保留时序、结构、类型、词元数和错误标记，分享前请审阅。预测假设等待和资源竞争不变，重试次数固定。余量为零的关键片段也可能与其他分支并列。',
+      'Use Diagnose to inspect repeated calls, text overlap and cache reads. Follow an event number to inspect it. Import two matched runs for a comparison. Suggestions are local rules. They never change your agent.',
+      '进入诊断查看重复调用、文本重合和缓存读取，点击事件编号查看证据。导入两份同任务记录即可比较。建议由本地规则生成，不会修改智能体。',
+    ) +
+    '</p><p>' +
+    button('diagnose', icon('inspect') + t('Open diagnostics', '打开诊断'), 'primary') +
+    '</p><h2>' +
+    t('06  ·  Limits & privacy', '06  ·  限制与隐私') +
+    '</h2><p>' +
+    t(
+      'No trace upload. Reload to clear imported runs. Export replaces names and IDs, keeping timing, shape, model family, counts, equality groups and error flags. Inspect before sharing. Predictions assume fixed waits, no resource contention changes and no retries added or removed. A zero-slack span is critical but may tie with another branch.',
+      '轨迹在本机处理，刷新即可清空。导出替换名称和标识，保留时序、结构、模型家族、重复分组、词元数和错误标记，分享前请审阅。预测假设等待和资源竞争不变，重试次数固定。余量为零的关键片段也可能与其他分支并列。',
     ) +
     '</p><br><a href="https://github.com/timesoverr/spanwake" target="_blank" rel="noopener noreferrer">GitHub · timesoverr/spanwake ↗</a></article>'
 }
@@ -3578,6 +4981,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]')
   if (!b) return
   const a = b.dataset.a
+  if (view === 'diagnose' && diagnosticClick(a)) return
   if (view === 'agents') agentClick(a)
   if (/^inspect\d+$/.test(a)) {
     sel = +a.slice(7)
@@ -3596,7 +5000,7 @@ document.addEventListener('click', (e) => {
     activate(+a.slice(1), mode)
     return
   }
-  if (['guide', 'agents', 'impact', 'compare', 'replay'].includes(a)) {
+  if (['guide', 'agents', 'diagnose', 'impact', 'compare', 'replay'].includes(a)) {
     view = a
     render()
     return
@@ -3649,6 +5053,10 @@ document.addEventListener('click', (e) => {
 })
 document.addEventListener('input', (e) => {
   const el = e.target
+  if (view === 'diagnose' && el.matches('select')) {
+    diagnosticInput(el)
+    return
+  }
   if (el.id === 'eventSeek') {
     stopAgent()
     jumpAgent(+el.value)
