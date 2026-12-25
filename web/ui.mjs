@@ -120,6 +120,7 @@ const button = (a, label, cls = '', title = '') =>
 const stat = (k, name, v) =>
   '<div class="stat"><small>' + icon(k) + name + '</small><b>' + v + '</b></div>'
 function render() {
+  stopAgent()
   cancelAnimationFrame(anim)
   playing = false
   dirty = true
@@ -129,12 +130,18 @@ function render() {
     '<div>' +
     brand +
     '<nav>' +
-    ['replay', 'impact', 'compare', 'guide']
+    ['replay', 'agents', 'impact', 'compare', 'guide']
       .map((k, i) =>
         button(
           k,
-          icon(k) +
-            [t('Replay', '回放'), t('Optimize', '优化'), t('Compare', '对比'), t('Guide', '指南')][i],
+          icon(k === 'agents' ? 'agent' : k) +
+            [
+              t('Replay', '回放'),
+              t('Agents', '智能体'),
+              t('Optimize', '优化'),
+              t('Compare', '对比'),
+              t('Guide', '指南'),
+            ][i],
           view === k ? 'active' : '',
         ),
       )
@@ -148,6 +155,19 @@ function render() {
     button('import', icon('upload') + t('Import trace', '导入轨迹'), 'primary') +
     '</div></div>'
   document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  if (view === 'agents') {
+    if (boot?.live && liveSlot < 0) {
+      app.innerHTML =
+        '<div class="heading"><h1>' +
+        vendor(boot.live) +
+        ' · ' +
+        (liveFail ? t('Stream unavailable', '事件流未连接') : t('Waiting for events…', '等待事件…')) +
+        '</h1></div>'
+      return
+    }
+    agentView()
+    return
+  }
   if (view === 'guide') {
     guide()
     return
@@ -1018,7 +1038,16 @@ function guide() {
     ) +
     '</p>' +
     '<h2>' +
-    t('04  ·  Limits & privacy', '04  ·  限制与隐私') +
+    t('04  ·  Codex & Claude Code', '04  ·  Codex 与 Claude Code') +
+    '</h2><p>' +
+    t(
+      'Drop the output of codex exec --json or claude -p --verbose --output-format stream-json into Agents. Raw files show sequence only. Use the recorder for live events and measured arrival intervals.',
+      '将 codex exec --json 或 claude -p --verbose --output-format stream-json 输出的文件拖入页面。原始文件只显示顺序，采集器可以提供实时事件和接收时长。',
+    ) +
+    '</p><p>' +
+    button('agents', icon('agent') + t('Open Agents', '打开智能体'), 'primary') +
+    '</p><h2>' +
+    t('05  ·  Limits & privacy', '05  ·  限制与隐私') +
     '</h2><p>' +
     t(
       'No trace upload. Reload to clear imported runs. Export replaces names and IDs, keeping timing, shape, type, counts and error flags. Inspect before sharing. Predictions assume fixed waits, no resource contention changes and no retries added or removed. A zero-slack span is critical but may tie with another branch.',
@@ -1050,7 +1079,13 @@ async function ingest(file, side) {
   if (!file) return
   try {
     if (file.size > LIMIT) throw Error('8 MiB limit')
-    const next = parse(await file.text())
+    const text = await file.text(),
+      agent = parseAgent(text)
+    if (agent) {
+      addAgent(agent)
+      return
+    }
+    const next = parse(text)
     if (
       allRuns.length + next.length > 300 ||
       [...allRuns, ...next].reduce((n, x) => n + x.spans.length, 0) > 16000
@@ -1068,10 +1103,13 @@ async function ingest(file, side) {
   }
 }
 function download() {
-  const blob = new Blob([JSON.stringify(safeExport(run()), null, 2)], { type: 'application/json' })
+  const blob = new Blob(
+    [JSON.stringify(view === 'agents' ? currentAgent().data : safeExport(run()), null, 2)],
+    { type: 'application/json' },
+  )
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = 'spanwake-timing.json'
+  a.download = view === 'agents' ? 'spanwake-agent.json' : 'spanwake-timing.json'
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 10000)
 }
@@ -1085,6 +1123,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]')
   if (!b) return
   const a = b.dataset.a
+  if (view === 'agents') agentClick(a)
   if (/^inspect\d+$/.test(a)) {
     sel = +a.slice(7)
     group = false
@@ -1102,7 +1141,7 @@ document.addEventListener('click', (e) => {
     activate(+a.slice(1), mode)
     return
   }
-  if (['guide', 'impact', 'compare', 'replay'].includes(a)) {
+  if (['guide', 'agents', 'impact', 'compare', 'replay'].includes(a)) {
     view = a
     render()
     return
@@ -1142,6 +1181,10 @@ document.addEventListener('click', (e) => {
     $('#file').click()
   }
   if (a === 'export') {
+    if (view === 'agents') {
+      if (!boot?.live || liveSlot >= 0) download()
+      return
+    }
     if (view === 'guide') return download()
     download()
     toast(
@@ -1151,6 +1194,10 @@ document.addEventListener('click', (e) => {
 })
 document.addEventListener('input', (e) => {
   const el = e.target
+  if (el.id === 'eventSeek') {
+    stopAgent()
+    jumpAgent(+el.value)
+  }
   if (el.id === 'seek') {
     progress = el.value / 1000
     playing = false
@@ -1189,4 +1236,5 @@ document.addEventListener('keydown', (e) => {
     toggle()
   }
 })
+bootAgent()
 render()

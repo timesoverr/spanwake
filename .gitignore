@@ -18,3 +18,8 @@ dist/
 .work/
 __pycache__/
 **/.env*
+# Local recorder output, including standalone sessions
+/run*.html
+/capture*.html
+/session*.html
+/spanwake-agent*.html

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { parseAgent } from './agents.mjs'
 import { open } from 'node:fs/promises'
 import { parse, rank, LIMIT, safeExport, compare } from './engine.mjs'
 async function load(file) {
@@ -6,7 +7,9 @@ async function load(file) {
   try {
     const stat = await fd.stat()
     if (!stat.isFile() || stat.size > LIMIT) throw Error('Expected a file up to 8 MiB')
-    return parse(await fd.readFile('utf8'))
+    const raw = await fd.readFile('utf8')
+    const agent = parseAgent(raw)
+    return agent ? [agent] : parse(raw)
   } finally {
     await fd.close()
   }
@@ -41,6 +44,30 @@ try {
   if ((base && (base.length !== 1 || runs.length !== 1)) || (anonymous && runs.length !== 1))
     throw Error('This option requires one trace per file')
   const out = runs.map((run, i) => {
+    if (run.data) {
+      if (base) throw Error('Use --baseline only with dependency traces')
+      const time = run.reportedMs ?? run.elapsed
+      const breach = []
+      if (!run.complete) breach.push('incomplete')
+      if (run.unpaired) breach.push('unpaired')
+      if (ms !== Infinity && (time === null || time > ms))
+        breach.push(time === null ? 'missing-clock' : 'duration')
+      if (tokens !== Infinity && (run.tokens === null || run.tokens > tokens))
+        breach.push(run.tokens === null ? 'missing-model-usage' : 'tokens')
+      if (errors && run.failures.length) breach.push('errors')
+      if (breach.length) process.exitCode = 1
+      return {
+        provider: run.data.provider,
+        ms: time,
+        clock: run.reportedMs != null ? 'reported' : run.data.clock,
+        events: run.data.events.length,
+        toolCalls: run.tools.length,
+        reportedTokens: run.tokens,
+        errors: run.failures.length,
+        breach,
+      }
+    }
+    if (base?.[0].data) throw Error('Mixed formats are not comparable')
     const best = rank(run)[0]
     const breach = []
     if (run.total > ms) breach.push('duration')
@@ -69,8 +96,8 @@ try {
     }
     return item
   })
-  if (anonymous) console.log(JSON.stringify(safeExport(runs[0]), null, 2))
-  else if (json) console.log(JSON.stringify(out, null, 2))
+  if (anonymous) console.log(JSON.stringify(runs[0].data ?? safeExport(runs[0]), null, 2))
+  else if (json || runs[0].data) console.log(JSON.stringify(out, null, 2))
   else
     for (const o of out)
       console.log(

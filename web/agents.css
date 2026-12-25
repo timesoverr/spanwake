@@ -1,0 +1,233 @@
+nav button[data-a='agents'] svg {
+  color: #65f0d6;
+}
+.agentboard .band {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  background: linear-gradient(130deg, #121b2b, #0d121c 80%);
+}
+.arows {
+  flex: 1;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.lane {
+  display: grid;
+  grid-template-columns: 100px 1fr 78px;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  width: 100%;
+  padding: 0 4px;
+  min-height: 36px;
+}
+.lane > span:last-child,
+.lane > div:last-child {
+  text-align: right;
+}
+.ruler {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.rail {
+  height: 100%;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(90deg, #94aadd1c 1px, transparent 1px) 0 0/25% 100%,
+    linear-gradient(#ffffff0b, #ffffff0b) center/100% 1px no-repeat;
+}
+.rail:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  left: var(--head);
+  background: var(--cyan);
+  box-shadow: 0 0 7px #6effecaa;
+}
+.rail i {
+  height: 12px;
+  min-width: 3px;
+  border-radius: 4px;
+  position: absolute;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 30%, transparent), var(--c));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 22%, transparent);
+  border-right: 2px solid #ffffffc7;
+}
+.signal {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--cyan);
+  padding: 15px 21px;
+}
+.tokenbox {
+  align-self: stretch;
+  background: radial-gradient(ellipse at top, #17324c73, transparent 62%), var(--pane);
+}
+.tokenbox .dot {
+  margin-right: 5px;
+}
+.ring {
+  height: 140px;
+  width: 140px;
+  margin: 12px auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 32px #63ecd716;
+}
+.ring > div {
+  background: #101928;
+  width: 83%;
+  height: 83%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  border-radius: 50%;
+  overflow-wrap: anywhere;
+}
+.ring b {
+  font-size: 22px;
+  font-weight: 590;
+  font-variant-numeric: tabular-nums;
+}
+.none {
+  padding: 26px;
+  color: var(--muted);
+  text-align: center;
+}
+#events {
+  height: 331px;
+  overflow: auto;
+  position: relative;
+}
+.evt {
+  display: grid;
+  grid-template-columns: 51px 8px 1fr 78px;
+  width: 100%;
+  height: 41px;
+  padding: 0 20px;
+  text-align: left;
+  border-radius: 0;
+  border-top: 1px solid #ffffff0a;
+  gap: 9px;
+  font-weight: 450;
+}
+.evt span:last-child {
+  text-align: right;
+}
+.marked {
+  background: #63ecd70b;
+  box-shadow: inset 2px 0 var(--cyan);
+}
+.agentboard pre {
+  font: 13px/1.65 var(--mono);
+  color: var(--cyan);
+  user-select: all;
+}
+.agentboard a {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 13px;
+}
+#eventSeek {
+  min-width: 0;
+}
+@media (max-width: 1200px) {
+  header > div {
+    gap: 18px;
+  }
+  nav {
+    gap: 6px;
+  }
+  .local {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  nav button svg {
+    display: none;
+  }
+  header > div {
+    gap: 7px;
+  }
+}
+@media (max-width: 825px) {
+  nav {
+    gap: 1px;
+  }
+  nav button {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .tools {
+    gap: 3px;
+  }
+  .tools .primary {
+    padding: 8px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+}
+@media (max-width: 720px) {
+  .lane {
+    grid-template-columns: 66px 1fr 54px;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .lane .mono {
+    font-size: 10px;
+  }
+  .ruler {
+    font-size: 9px;
+  }
+  .ruler .split span:nth-child(even) {
+    display: none;
+  }
+  .arows {
+    padding: 0 8px;
+  }
+  .evt {
+    padding: 0 9px;
+    gap: 4px;
+    font-size: 12px;
+    grid-template-columns: 40px 8px 1fr 60px;
+  }
+  .evt .mono {
+    font-size: 10px;
+  }
+  .agentboard .chip {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+  .signal {
+    font-size: 11px;
+  }
+  .agentboard .linehead .row {
+    gap: 5px;
+  }
+}
+@media (max-width: 410px) {
+  nav button {
+    padding: 0 1px;
+    font-size: 11px;
+  }
+  .agentboard .linehead h2 {
+    font-size: 13px;
+  }
+  .agentboard .linehead h2 svg {
+    display: none;
+  }
+}

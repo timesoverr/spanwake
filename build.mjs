@@ -8,10 +8,15 @@ const app =
   JSON.stringify(cases).replaceAll('<', '\\u003c') +
   ';\n' +
   text('engine.mjs').replace(/^export /gm, '') +
+  '\nconst boot=/*session*/null;\n' +
+  text('agents.mjs').replace(/^export /gm, '') +
+  '\n' +
+  text('web/agents.mjs') +
+  '\n' +
   text('web/ui.mjs') +
   '\n})();'
 const page = text('web/shell.html')
-  .replace('/*css*/', () => text('web/style.css'))
+  .replace('/*css*/', () => text('web/style.css') + '\n' + text('web/agents.css'))
   .replace('/*app*/', () => app)
 mkdirSync('dist', { recursive: true })
 write('dist/index.html', page)

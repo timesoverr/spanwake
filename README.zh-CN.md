@@ -4,6 +4,27 @@
 
 [打开交互实验室](https://timesoverr.github.io/spanwake/) · [下载单文件离线版](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake.html) · [English](README.md) · [算法与格式](docs/model.md)
 
+## 0.2 新增 Codex 与 Claude Code
+
+[打开智能体面板](https://timesoverr.github.io/spanwake/#agents) · [下载采集工具包](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip) · [详细接入说明](docs/agents.md)
+
+网页中可以直接拖入一份 Codex 的 `exec --json` 或 Claude Code 的 `-p --verbose --output-format stream-json` 输出文件。网页不扫描历史对话，也不能直接控制你的客户端。没有采集时间的文件只显示先后顺序。
+
+已有 Node.js 20+ 且相应客户端可正常使用时，解压采集包，在工具包目录打开终端，按需执行一条命令。客户端按账户正常消耗用量。
+
+```sh
+echo "Reply OK" | node capture.mjs codex --run --live --html run-codex.html
+echo "Reply OK" | node capture.mjs claude --run --live --html run-claude.html
+```
+
+运行时打开终端显示的本机地址，结束后双击生成的 HTML 回放。请为每次运行使用新文件名。直接启动使用 Codex 只读沙箱或 Claude Code 的 Read 工具。已有工作流可将原始 CLI 的 JSONL 输出管道接入采集器。计时是事件到达采集器的间隔，缓冲会影响数值。没有明确依赖的会话不能直接用于下方的提速预测。
+
+工具包生成的报告只保留事件类型、脱敏工具类别、相对时间、用量和错误标记等元数据。客户端仍会按自己的配置处理输入，原始 JSONL 也可能含有敏感内容，请勿直接分享。导出的报告即便刷新也会保留内嵌的记录。
+
+![模拟智能体轨迹](docs/agents-zh.png)
+
+## 依赖分析
+
 ![并行代码审查回放](docs/zh.png)
 
 ## 第一次打开

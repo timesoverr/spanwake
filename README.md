@@ -4,6 +4,23 @@
 
 [**Open the lab**](https://timesoverr.github.io/spanwake/) · [Download one offline HTML file](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake.html) · [简体中文](README.zh-CN.md) · [Data & mathematics](docs/model.md) · [CI results](https://github.com/timesoverr/spanwake/actions)
 
+## New in 0.2 · Agent sessions
+
+[Inspect Codex and Claude Code](https://timesoverr.github.io/spanwake/#agents) · [Download the recorder kit](https://github.com/timesoverr/spanwake/releases/latest/download/spanwake-kit.zip) · [Integration guide](docs/agents.md)
+
+See tool calls, matched results, error markers and cache usage. Drag one CLI JSONL stream onto the viewer or capture a fresh run locally. The direct launcher needs Node 20+ and your configured CLI. Provider usage applies. Run either command inside the extracted kit.
+
+```sh
+echo "Reply OK" | node capture.mjs codex --run --live --html run-codex.html
+echo "Reply OK" | node capture.mjs claude --run --live --html run-claude.html
+```
+
+![Simulated Codex tool intervals and cache usage](docs/agents.png)
+
+Events are projected to metadata. A pipe records arrival time. Raw JSONL files preserve order only. The optimizer below needs explicit dependencies, which the agent inspector never guesses from event order.
+
+## Dependency replay
+
 ![An eight-span fork and join. Halving the Review call saves 2.5 s overall.](docs/replay.png)
 
 ## Try this in a minute
@@ -84,6 +101,6 @@ node cli.mjs local-trace.json
 
 The timeline replays recorded metadata. It never executes recorded tools. The simulator holds declared dependencies and observed waits constant. It cannot predict changing queues, rate limits, quality, retries or provider behavior. Test the winning change on real runs before deploying it.
 
-Imports stay in browser memory. Export replaces span names and IDs, removes raw attributes and retains timing, topology, status and token counts. Those patterns can still be identifying. Review files before sharing. The hosted page itself, like any hosted page, makes an initial request.
+Imports stay in browser memory. Export replaces span names and IDs, removes raw attributes and retains timing, topology, status and token counts. Those patterns can still be identifying. Review files before sharing. The hosted page itself makes an initial request. Saved session reports contain the projected session even after a reload.
 
 [MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [Release notes](RELEASE.md)

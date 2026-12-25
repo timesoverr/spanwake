@@ -1,3 +1,14 @@
+# Spanwake 0.2.0 · Codex and Claude Code
+
+[Open Agents](https://timesoverr.github.io/spanwake/#agents) · [Setup guide](https://github.com/timesoverr/spanwake/blob/v0.2.0/docs/agents.md) · [简体中文](https://github.com/timesoverr/spanwake/blob/v0.2.0/README.zh-CN.md)
+
+- Download **spanwake-kit.zip** for direct CLI launch, pipeline capture, live loopback viewing and standalone reports.
+- Download **spanwake.html** for offline replay and drag-and-drop of Codex exec JSONL or Claude Code stream-json.
+- Tool intervals use receipt times. Raw file imports show order only. Projected reports exclude message bodies, file paths and provider IDs.
+- Tested with a live Codex CLI session. Claude Code's Read round trip was exercised with the real CLI against a local simulated API. Hosted Claude success remains unverified. Example sessions in the UI are synthetic.
+
+Node.js 20+ and a working provider login are required for direct capture. Provider usage applies. Timing and counts can be sensitive even after content is removed.
+
 # Spanwake 0.1.0
 
 [Launch the lab](https://timesoverr.github.io/spanwake/) or download **spanwake.html** below and open it locally. No installation or API key required.
